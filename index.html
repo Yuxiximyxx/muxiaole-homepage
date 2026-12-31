@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <title>慕小乐 · yuxxmyxx | Android 开源开发者</title>
   <meta name="description" content="慕小乐（yuxxmyxx）的个人主页。专注交互手感与系统定制的 Android 开源开发者，UTC+8。">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2360a5fa'/%3E%3Cstop offset='50%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='22' cy='20' r='11' fill='rgba(255,255,255,0.28)'/%3E%3Cpath d='M19 43V21h4.5l8.5 12.2L40.5 21H45v22h-4.4V29.2L33 39.5h-2l-7.6-10.3V43H19z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='22' cy='20' r='11' fill='rgba(255,255,255,0.28)'/%3E%3Cpath d='M19 43V21h4.5l8.5 12.2L40.5 21H45v22h-4.4V29.2L33 39.5h-2l-7.6-10.3V43H19z' fill='%23fff'/%3E%3C/svg%3E">
   <script>
     (function () {
       try {
@@ -23,60 +23,60 @@
       --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "MiSans", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
       --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      /* Three-tier spring CSS curves */
+      --spring-snappy: cubic-bezier(0.2, 1.15, 0.32, 1);
+      --spring-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring-bouncy: cubic-bezier(0.34, 1.48, 0.44, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-      --bg: #eef3fb;
-      --bg-dots: rgba(15, 23, 42, 0.045);
-      --glass-bg: rgba(255, 255, 255, 0.56);
-      --glass-bg-strong: rgba(255, 255, 255, 0.76);
-      --glass-bg-subtle: rgba(255, 255, 255, 0.38);
-      --glass-dock: rgba(255, 255, 255, 0.68);
-      --glass-indicator: rgba(255, 255, 255, 0.94);
+      /* Blur tokens (converged on mobile for 60fps) */
+      --blur-card: 20px;
+      --blur-dock: 24px;
+      --blur-pill: 16px;
 
-      --text-1: #0e1420;
-      --text-2: #465065;
-      --text-3: #727d93;
+      /* Cool Glass Base + Blue-Cyan Single Accent (Light) */
+      --bg: #edf4f9;
+      --bg-mesh-a: rgba(14, 165, 233, 0.13);
+      --bg-mesh-b: rgba(6, 182, 212, 0.10);
+      --bg-dots: rgba(11, 21, 35, 0.045);
 
-      --accent: #2563eb;
-      --accent-2: #0ea5e9;
-      --accent-3: #6366f1;
-      --accent-soft: rgba(37, 99, 235, 0.11);
-      --accent-border: rgba(37, 99, 235, 0.26);
-      --accent-glow: rgba(37, 99, 235, 0.25);
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-bg-strong: rgba(255, 255, 255, 0.82);
+      --glass-bg-subtle: rgba(232, 243, 252, 0.54);
+      --glass-dock: rgba(255, 255, 255, 0.76);
+      --glass-indicator: rgba(255, 255, 255, 0.96);
 
-      --amber: #d97706;
-      --amber-soft: rgba(217, 119, 6, 0.12);
-      --amber-border: rgba(217, 119, 6, 0.26);
-      --emerald: #059669;
-      --emerald-soft: rgba(5, 150, 105, 0.12);
-      --emerald-border: rgba(5, 150, 105, 0.26);
+      --text-1: #0b1523;
+      --text-2: #3f5268;
+      --text-3: #6c8097;
 
-      --stroke-light: rgba(255, 255, 255, 0.88);
-      --stroke-outer: rgba(15, 23, 42, 0.08);
-      --specular: rgba(255, 255, 255, 0.78);
-      --rim-tint: rgba(96, 165, 250, 0.26);
+      --accent: #0284c7;
+      --accent-2: #06b6d4;
+      --accent-soft: rgba(2, 132, 199, 0.10);
+      --accent-soft-strong: rgba(2, 132, 199, 0.18);
+      --accent-border: rgba(2, 132, 199, 0.28);
+      --accent-glow: rgba(6, 182, 212, 0.26);
+
+      --stroke-light: rgba(255, 255, 255, 0.92);
+      --stroke-outer: rgba(11, 21, 35, 0.08);
+      --specular: rgba(255, 255, 255, 0.72);
+      --rim-tint: rgba(56, 189, 248, 0.26);
 
       --shadow-card:
-        0 1px 2px rgba(15, 23, 42, 0.04),
-        0 16px 38px -16px rgba(15, 23, 42, 0.10),
-        inset 0 1px 0 rgba(255, 255, 255, 0.92),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.32);
+        0 1px 2px rgba(11, 21, 35, 0.04),
+        0 14px 34px -16px rgba(11, 21, 35, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.94),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.34);
       --shadow-card-hover:
-        0 6px 16px rgba(15, 23, 42, 0.06),
-        0 26px 56px -18px rgba(37, 99, 235, 0.18),
+        0 6px 16px rgba(11, 21, 35, 0.06),
+        0 24px 48px -18px rgba(2, 132, 199, 0.18),
         inset 0 1px 0 rgba(255, 255, 255, 0.98);
       --shadow-dock:
-        0 18px 46px -12px rgba(15, 23, 42, 0.18),
-        0 2px 10px rgba(15, 23, 42, 0.06),
+        0 16px 42px -12px rgba(11, 21, 35, 0.18),
+        0 2px 10px rgba(11, 21, 35, 0.06),
         inset 0 1px 0 rgba(255, 255, 255, 0.96);
 
-      --orb-a: rgba(59, 130, 246, 0.24);
-      --orb-b: rgba(14, 165, 233, 0.20);
-      --orb-c: rgba(99, 102, 241, 0.17);
-      --orb-d: rgba(56, 189, 248, 0.16);
-
-      --r-xl: 28px;
+      --r-xl: 26px;
       --r-lg: 20px;
       --r-md: 14px;
       --r-sm: 10px;
@@ -84,61 +84,50 @@
     }
 
     html[data-theme="dark"] {
-      --bg: #070a12;
-      --bg-dots: rgba(255, 255, 255, 0.045);
-      --glass-bg: rgba(18, 24, 38, 0.56);
-      --glass-bg-strong: rgba(25, 34, 54, 0.76);
-      --glass-bg-subtle: rgba(255, 255, 255, 0.045);
-      --glass-dock: rgba(15, 21, 34, 0.74);
-      --glass-indicator: rgba(255, 255, 255, 0.14);
+      --bg: #070d14;
+      --bg-mesh-a: rgba(56, 189, 248, 0.13);
+      --bg-mesh-b: rgba(34, 211, 238, 0.09);
+      --bg-dots: rgba(235, 244, 252, 0.042);
 
-      --text-1: #eef3fc;
-      --text-2: #9ba7bc;
-      --text-3: #6c7890;
+      --glass-bg: rgba(14, 24, 36, 0.62);
+      --glass-bg-strong: rgba(19, 33, 49, 0.82);
+      --glass-bg-subtle: rgba(148, 197, 235, 0.055);
+      --glass-dock: rgba(12, 22, 33, 0.80);
+      --glass-indicator: rgba(56, 189, 248, 0.18);
 
-      --accent: #68a8ff;
-      --accent-2: #38bdf8;
-      --accent-3: #818cf8;
-      --accent-soft: rgba(104, 168, 255, 0.14);
-      --accent-border: rgba(104, 168, 255, 0.30);
-      --accent-glow: rgba(96, 165, 250, 0.30);
+      --text-1: #ebf4fc;
+      --text-2: #95abc2;
+      --text-3: #62788f;
 
-      --amber: #fbbf24;
-      --amber-soft: rgba(251, 191, 36, 0.13);
-      --amber-border: rgba(251, 191, 36, 0.28);
-      --emerald: #34d399;
-      --emerald-soft: rgba(52, 211, 153, 0.13);
-      --emerald-border: rgba(52, 211, 153, 0.28);
+      --accent: #38bdf8;
+      --accent-2: #22d3ee;
+      --accent-soft: rgba(56, 189, 248, 0.13);
+      --accent-soft-strong: rgba(56, 189, 248, 0.22);
+      --accent-border: rgba(56, 189, 248, 0.32);
+      --accent-glow: rgba(34, 211, 238, 0.28);
 
-      --stroke-light: rgba(255, 255, 255, 0.16);
-      --stroke-outer: rgba(255, 255, 255, 0.07);
-      --specular: rgba(255, 255, 255, 0.14);
-      --rim-tint: rgba(104, 168, 255, 0.28);
+      --stroke-light: rgba(224, 242, 254, 0.16);
+      --stroke-outer: rgba(224, 242, 254, 0.075);
+      --specular: rgba(186, 230, 253, 0.13);
+      --rim-tint: rgba(56, 189, 248, 0.28);
 
       --shadow-card:
         0 1px 2px rgba(0, 0, 0, 0.45),
-        0 20px 46px -18px rgba(0, 0, 0, 0.74),
-        inset 0 1px 0 rgba(255, 255, 255, 0.13),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+        0 18px 42px -18px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(224, 242, 254, 0.13),
+        inset 0 -1px 0 rgba(224, 242, 254, 0.03);
       --shadow-card-hover:
-        0 8px 20px rgba(0, 0, 0, 0.55),
-        0 30px 64px -20px rgba(0, 0, 0, 0.88),
-        0 0 34px -14px rgba(104, 168, 255, 0.26),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        0 8px 20px rgba(0, 0, 0, 0.52),
+        0 26px 56px -20px rgba(0, 0, 0, 0.85),
+        0 0 28px -12px rgba(56, 189, 248, 0.24),
+        inset 0 1px 0 rgba(224, 242, 254, 0.20);
       --shadow-dock:
-        0 22px 54px -12px rgba(0, 0, 0, 0.82),
+        0 20px 48px -12px rgba(0, 0, 0, 0.82),
         0 2px 12px rgba(0, 0, 0, 0.52),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
-
-      --orb-a: rgba(59, 130, 246, 0.25);
-      --orb-b: rgba(14, 165, 233, 0.18);
-      --orb-c: rgba(99, 102, 241, 0.20);
-      --orb-d: rgba(56, 189, 248, 0.13);
+        inset 0 1px 0 rgba(224, 242, 254, 0.16);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
@@ -155,18 +144,15 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
-      transition: background-color 0.5s var(--ease-out-expo), color 0.35s ease;
+      transition: background-color 0.36s var(--ease-out), color 0.28s ease;
     }
 
     ::selection {
-      background: var(--accent-soft);
+      background: var(--accent-soft-strong);
       color: var(--accent);
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
     button {
       font: inherit;
@@ -182,13 +168,13 @@
       outline-offset: 2px;
     }
 
-    /* Scroll Progress */
+    /* Scroll Progress Bar */
     .scroll-track {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: 2.5px;
+      height: 2px;
       z-index: 90;
       pointer-events: none;
     }
@@ -198,18 +184,20 @@
       height: 100%;
       transform-origin: 0 50%;
       transform: scaleX(0);
-      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
-      box-shadow: 0 0 12px var(--accent-glow);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
       will-change: transform;
     }
 
-    /* Ambient Liquid Backdrop */
+    /* Static Cool Glass Backdrop (No permanent drifting shimmer) */
     .ambient {
       position: fixed;
       inset: 0;
       z-index: -1;
-      overflow: hidden;
       pointer-events: none;
+      background:
+        radial-gradient(62% 48% at 14% 8%, var(--bg-mesh-a), transparent 72%),
+        radial-gradient(54% 46% at 88% 16%, var(--bg-mesh-b), transparent 70%),
+        radial-gradient(58% 44% at 50% 96%, var(--bg-mesh-a), transparent 74%);
     }
 
     .ambient-dots {
@@ -217,61 +205,8 @@
       inset: 0;
       background-image: radial-gradient(circle at 1px 1px, var(--bg-dots) 1px, transparent 0);
       background-size: 28px 28px;
-      -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 18%, #000 22%, transparent 100%);
-      mask-image: radial-gradient(ellipse 80% 65% at 50% 18%, #000 22%, transparent 100%);
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(92px);
-      opacity: 0.92;
-      will-change: transform;
-      animation: drift 24s ease-in-out infinite alternate;
-    }
-
-    .orb-1 {
-      width: min(58vw, 620px);
-      height: min(58vw, 620px);
-      top: -16%;
-      left: -10%;
-      background: radial-gradient(circle, var(--orb-a), transparent 70%);
-    }
-
-    .orb-2 {
-      width: min(54vw, 560px);
-      height: min(54vw, 560px);
-      top: 10%;
-      right: -12%;
-      background: radial-gradient(circle, var(--orb-b), transparent 70%);
-      animation-duration: 30s;
-      animation-delay: -7s;
-    }
-
-    .orb-3 {
-      width: min(60vw, 640px);
-      height: min(60vw, 640px);
-      bottom: -22%;
-      left: 22%;
-      background: radial-gradient(circle, var(--orb-c), transparent 70%);
-      animation-duration: 34s;
-      animation-delay: -13s;
-    }
-
-    .orb-4 {
-      width: min(42vw, 420px);
-      height: min(42vw, 420px);
-      top: 52%;
-      left: -10%;
-      background: radial-gradient(circle, var(--orb-d), transparent 70%);
-      animation-duration: 26s;
-      animation-delay: -4s;
-    }
-
-    @keyframes drift {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(26px, -20px, 0) scale(1.06); }
-      100% { transform: translate3d(-20px, 24px, 0) scale(0.95); }
+      -webkit-mask-image: radial-gradient(ellipse 80% 62% at 50% 16%, #000 18%, transparent 100%);
+      mask-image: radial-gradient(ellipse 80% 62% at 50% 16%, #000 18%, transparent 100%);
     }
 
     /* Liquid Glass Surface */
@@ -280,15 +215,15 @@
       background: var(--glass-bg);
       border: 1px solid var(--stroke-outer);
       box-shadow: var(--shadow-card);
-      backdrop-filter: blur(28px) saturate(195%);
-      -webkit-backdrop-filter: blur(28px) saturate(195%);
+      backdrop-filter: blur(var(--blur-card)) saturate(175%);
+      -webkit-backdrop-filter: blur(var(--blur-card)) saturate(175%);
       border-radius: var(--r-xl);
       overflow: hidden;
       transition:
-        transform 0.42s var(--ease-spring),
-        background-color 0.35s ease,
-        box-shadow 0.42s var(--ease-out-expo),
-        border-color 0.35s ease;
+        transform 0.36s var(--spring-smooth),
+        background-color 0.28s ease,
+        box-shadow 0.34s var(--ease-out),
+        border-color 0.28s ease;
     }
 
     .glass::before {
@@ -300,8 +235,8 @@
       background: linear-gradient(
         135deg,
         var(--stroke-light) 0%,
-        var(--rim-tint) 30%,
-        transparent 62%,
+        var(--rim-tint) 32%,
+        transparent 64%,
         var(--stroke-outer) 100%
       );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -316,31 +251,25 @@
       inset: 0;
       border-radius: inherit;
       background: radial-gradient(
-        340px circle at var(--mx, 50%) var(--my, 0%),
+        300px circle at var(--mx, 50%) var(--my, 0%),
         var(--specular),
         transparent 64%
       );
       opacity: 0;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.28s ease;
       pointer-events: none;
       z-index: 0;
     }
 
-    .glass-glow:hover::after {
-      opacity: 1;
-    }
-
-    .glass > * {
-      position: relative;
-      z-index: 1;
-    }
+    .glass-glow:hover::after { opacity: 1; }
+    .glass > * { position: relative; z-index: 1; }
 
     /* Shell */
     .shell {
       width: 100%;
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 20px 20px calc(124px + env(safe-area-inset-bottom, 0px));
+      padding: 20px 20px calc(122px + env(safe-area-inset-bottom, 0px));
     }
 
     /* Topbar */
@@ -349,7 +278,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 6px 0 32px;
+      padding: 6px 0 34px;
     }
 
     .pill-glass {
@@ -361,11 +290,12 @@
       background: var(--glass-bg);
       border: 1px solid var(--stroke-light);
       box-shadow: var(--shadow-card);
-      backdrop-filter: blur(24px) saturate(185%);
-      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      backdrop-filter: blur(var(--blur-pill)) saturate(175%);
+      -webkit-backdrop-filter: blur(var(--blur-pill)) saturate(175%);
       font-family: var(--font-mono);
       font-size: 12.5px;
-      transition: transform 0.32s var(--ease-spring), background-color 0.25s ease;
+      user-select: none;
+      transition: transform 0.26s var(--spring-snappy), background-color 0.22s ease;
     }
 
     .pill-glass:hover {
@@ -373,28 +303,15 @@
       transform: translateY(-1px);
     }
 
+    .pill-glass:active { transform: scale(0.96); }
+
     .brand-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
-      position: relative;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 0 3px var(--accent-soft);
       flex-shrink: 0;
-    }
-
-    .brand-dot::after {
-      content: "";
-      position: absolute;
-      inset: -3px;
-      border-radius: 50%;
-      border: 1px solid rgba(34, 197, 94, 0.55);
-      animation: pulseRing 2.8s ease-out infinite;
-    }
-
-    @keyframes pulseRing {
-      0% { transform: scale(0.9); opacity: 0.78; }
-      100% { transform: scale(2.2); opacity: 0; }
     }
 
     .topbar-right {
@@ -423,12 +340,12 @@
       background: var(--glass-bg);
       border: 1px solid var(--stroke-light);
       box-shadow: var(--shadow-card);
-      backdrop-filter: blur(24px) saturate(185%);
-      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      backdrop-filter: blur(var(--blur-pill)) saturate(175%);
+      -webkit-backdrop-filter: blur(var(--blur-pill)) saturate(175%);
       color: var(--text-1);
       position: relative;
       overflow: hidden;
-      transition: transform 0.32s var(--ease-spring), background-color 0.25s ease;
+      transition: transform 0.26s var(--spring-snappy), background-color 0.22s ease;
     }
 
     .theme-btn:hover {
@@ -436,15 +353,13 @@
       transform: translateY(-1px) scale(1.04);
     }
 
-    .theme-btn:active {
-      transform: scale(0.93);
-    }
+    .theme-btn:active { transform: scale(0.92); }
 
     .theme-btn svg {
       width: 17px;
       height: 17px;
       position: absolute;
-      transition: transform 0.5s var(--ease-out-expo), opacity 0.3s ease;
+      transition: transform 0.42s var(--spring-smooth), opacity 0.26s ease;
     }
 
     .icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
@@ -452,16 +367,17 @@
     html[data-theme="dark"] .icon-sun { opacity: 0; transform: rotate(55deg) scale(0.55); }
     html[data-theme="dark"] .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
 
-    /* Hero Grid */
+    /* Sections */
     section {
       scroll-margin-top: 28px;
-      margin-bottom: 64px;
+      margin-bottom: 66px;
     }
 
+    /* Hero: Left Copy + Right Interactive Capsule Toy */
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
-      gap: 22px;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.96fr);
+      gap: 24px;
       align-items: stretch;
     }
 
@@ -469,79 +385,55 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 12px 4px 12px 0;
+      padding: 8px 4px 8px 0;
     }
 
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .chip {
+    .hero-tag {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      align-self: flex-start;
       padding: 5px 12px;
+      margin-bottom: 18px;
       border-radius: var(--r-pill);
-      font-size: 12px;
-      font-weight: 550;
-      letter-spacing: 0.01em;
-    }
-
-    .chip-accent {
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       color: var(--accent);
-    }
-
-    .chip-subtle {
-      background: var(--glass-bg-subtle);
-      border: 1px solid var(--stroke-outer);
-      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 560;
+      letter-spacing: 0.01em;
     }
 
     .hero-title-row {
       display: flex;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 8px 16px;
+      gap: 8px 14px;
       margin-bottom: 16px;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(2.5rem, 6vw, 3.7rem);
+      font-size: clamp(2.55rem, 6vw, 3.7rem);
       font-weight: 760;
       letter-spacing: -0.04em;
       line-height: 1.08;
-      background: linear-gradient(120deg, var(--text-1) 24%, var(--accent) 68%, var(--accent-2) 100%);
-      background-size: 190% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: titleShimmer 9s ease-in-out infinite alternate;
-    }
-
-    @keyframes titleShimmer {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 100% 50%; }
+      color: var(--text-1);
     }
 
     .handle {
       font-family: var(--font-mono);
-      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      font-size: clamp(1rem, 2.2vw, 1.22rem);
       color: var(--text-3);
       font-weight: 450;
     }
 
     .hero-lead {
       margin: 0 0 26px;
-      font-size: clamp(0.98rem, 1.9vw, 1.1rem);
+      font-size: clamp(0.98rem, 1.8vw, 1.08rem);
       line-height: 1.82;
       color: var(--text-2);
-      max-width: 540px;
+      max-width: 500px;
     }
 
     .hero-lead strong {
@@ -564,32 +456,28 @@
       border-radius: var(--r-pill);
       font-size: 13.5px;
       font-weight: 560;
-      transition: transform 0.32s var(--ease-spring), box-shadow 0.32s ease, background-color 0.25s ease;
+      transition: transform 0.28s var(--spring-snappy), box-shadow 0.28s ease, background-color 0.22s ease;
     }
 
-    .btn svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-3));
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
-      box-shadow: 0 12px 26px -10px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+      box-shadow: 0 10px 24px -10px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.36);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 18px 34px -10px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      box-shadow: 0 16px 30px -10px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.48);
     }
 
     .btn-glass {
       background: var(--glass-bg);
       border: 1px solid var(--stroke-light);
       box-shadow: var(--shadow-card);
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(var(--blur-pill)) saturate(175%);
+      -webkit-backdrop-filter: blur(var(--blur-pill)) saturate(175%);
       color: var(--text-1);
     }
 
@@ -599,18 +487,16 @@
       box-shadow: var(--shadow-card-hover);
     }
 
-    .btn:active {
-      transform: translateY(0) scale(0.97);
-    }
+    .btn:active { transform: translateY(0) scale(0.96); }
 
-    /* Interactive Easter Egg: Liquid Capsule Toy */
+    /* Easter Egg #1 (Bright): Flickable Liquid Capsule with Inertia Wall-Bounce + Magnetic Snap */
     .capsule-card {
-      padding: 20px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      min-height: 292px;
+      gap: 12px;
+      min-height: 296px;
       user-select: none;
       -webkit-user-select: none;
     }
@@ -636,7 +522,6 @@
       height: 7px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 10px var(--accent-glow);
     }
 
     .capsule-hint {
@@ -652,21 +537,28 @@
     .capsule-stage {
       position: relative;
       flex: 1;
-      min-height: 176px;
-      border-radius: 22px;
+      min-height: 188px;
+      border-radius: 20px;
       background:
-        radial-gradient(circle at 22% 20%, rgba(56, 189, 248, 0.16), transparent 52%),
-        radial-gradient(circle at 80% 82%, rgba(99, 102, 241, 0.16), transparent 54%),
+        radial-gradient(circle at 20% 18%, rgba(56, 189, 248, 0.14), transparent 54%),
+        radial-gradient(circle at 82% 84%, rgba(6, 182, 212, 0.12), transparent 54%),
         var(--glass-bg-subtle);
       border: 1px solid var(--stroke-outer);
-      box-shadow: inset 0 2px 12px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      box-shadow: inset 0 2px 10px rgba(11, 21, 35, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.45);
       overflow: hidden;
       touch-action: none;
+      transition: box-shadow 0.16s ease, border-color 0.16s ease;
     }
 
     html[data-theme="dark"] .capsule-stage {
-      box-shadow: inset 0 2px 18px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(224, 242, 254, 0.07);
     }
+
+    /* Wall collision edge glow cues */
+    .capsule-stage.hit-left { box-shadow: inset 5px 0 16px -4px var(--accent), inset 0 2px 12px rgba(11, 21, 35, 0.06); }
+    .capsule-stage.hit-right { box-shadow: inset -5px 0 16px -4px var(--accent), inset 0 2px 12px rgba(11, 21, 35, 0.06); }
+    .capsule-stage.hit-top { box-shadow: inset 0 5px 16px -4px var(--accent), inset 0 2px 12px rgba(11, 21, 35, 0.06); }
+    .capsule-stage.hit-bottom { box-shadow: inset 0 -5px 16px -4px var(--accent), inset 0 2px 12px rgba(11, 21, 35, 0.06); }
 
     .capsule-anchors {
       position: absolute;
@@ -675,8 +567,11 @@
       grid-template-columns: repeat(3, 1fr);
       align-items: center;
       pointer-events: none;
-      padding: 0 14px;
+      padding: 0 12px;
+      transition: opacity 0.25s ease;
     }
+
+    .capsule-stage.is-gravity .capsule-anchors { opacity: 0.22; }
 
     .capsule-anchor {
       display: flex;
@@ -684,9 +579,9 @@
       align-items: center;
       gap: 6px;
       font-size: 11.5px;
-      font-weight: 550;
+      font-weight: 560;
       color: var(--text-3);
-      transition: color 0.25s ease, transform 0.25s ease;
+      transition: color 0.22s ease;
     }
 
     .capsule-anchor-dot {
@@ -694,26 +589,23 @@
       height: 6px;
       border-radius: 50%;
       background: var(--text-3);
-      opacity: 0.4;
-      transition: transform 0.25s ease, opacity 0.25s ease, background-color 0.25s ease;
+      opacity: 0.35;
+      transition: transform 0.26s var(--spring-snappy), opacity 0.22s ease, background-color 0.22s ease;
     }
 
-    .capsule-anchor.is-active {
-      color: var(--accent);
-    }
-
+    .capsule-anchor.is-active { color: var(--accent); }
     .capsule-anchor.is-active .capsule-anchor-dot {
       background: var(--accent);
       opacity: 1;
-      transform: scale(1.4);
+      transform: scale(1.45);
     }
 
     .capsule-ripple {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 72px;
-      height: 72px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       border: 1.5px solid var(--accent);
       transform: translate(-50%, -50%) scale(0.4);
@@ -722,80 +614,77 @@
     }
 
     .capsule-ripple.burst {
-      animation: rippleBurst 0.65s var(--ease-out-expo) forwards;
+      animation: rippleBurst 0.56s var(--ease-out) forwards;
     }
 
     @keyframes rippleBurst {
-      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0.72; }
-      100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; }
+      0% { transform: translate(-50%, -50%) scale(0.45); opacity: 0.68; }
+      100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; }
     }
 
     .liquid-capsule {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 118px;
-      height: 52px;
-      margin-left: -59px;
-      margin-top: -26px;
+      width: 114px;
+      height: 50px;
+      margin-left: -57px;
+      margin-top: -25px;
       border-radius: 999px;
       cursor: grab;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       font-size: 13px;
       font-weight: 620;
       color: var(--text-1);
       background: linear-gradient(
         135deg,
-        rgba(255, 255, 255, 0.82) 0%,
-        rgba(191, 219, 254, 0.44) 48%,
-        rgba(165, 180, 252, 0.36) 100%
+        rgba(255, 255, 255, 0.88) 0%,
+        rgba(186, 230, 253, 0.52) 52%,
+        rgba(165, 243, 252, 0.42) 100%
       );
-      border: 1px solid rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.94);
       box-shadow:
-        0 14px 30px -10px rgba(37, 99, 235, 0.34),
-        0 3px 10px rgba(15, 23, 42, 0.10),
+        0 12px 26px -10px rgba(2, 132, 199, 0.34),
+        0 3px 8px rgba(11, 21, 35, 0.08),
         inset 0 2px 3px rgba(255, 255, 255, 0.96),
-        inset 0 -3px 8px rgba(59, 130, 246, 0.20);
-      backdrop-filter: blur(18px) saturate(210%);
-      -webkit-backdrop-filter: blur(18px) saturate(210%);
-      will-change: transform, border-radius;
+        inset 0 -3px 8px rgba(6, 182, 212, 0.22);
+      backdrop-filter: blur(14px) saturate(190%);
+      -webkit-backdrop-filter: blur(14px) saturate(190%);
+      will-change: transform;
       touch-action: none;
     }
 
     html[data-theme="dark"] .liquid-capsule {
       background: linear-gradient(
         135deg,
-        rgba(255, 255, 255, 0.24) 0%,
-        rgba(96, 165, 250, 0.26) 52%,
-        rgba(129, 140, 248, 0.26) 100%
+        rgba(224, 242, 254, 0.22) 0%,
+        rgba(56, 189, 248, 0.26) 52%,
+        rgba(34, 211, 238, 0.22) 100%
       );
-      border-color: rgba(255, 255, 255, 0.34);
+      border-color: rgba(224, 242, 254, 0.34);
       box-shadow:
-        0 16px 34px -10px rgba(0, 0, 0, 0.72),
-        0 0 24px -6px rgba(96, 165, 250, 0.42),
-        inset 0 1.5px 2px rgba(255, 255, 255, 0.42),
-        inset 0 -3px 10px rgba(56, 189, 248, 0.22);
+        0 14px 30px -10px rgba(0, 0, 0, 0.72),
+        0 0 20px -6px rgba(56, 189, 248, 0.36),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.36),
+        inset 0 -3px 10px rgba(34, 211, 238, 0.22);
     }
 
-    .liquid-capsule:active {
-      cursor: grabbing;
-    }
+    .liquid-capsule:active { cursor: grabbing; }
 
     .liquid-capsule-glint {
       position: absolute;
-      inset: 3px 8px auto 8px;
-      height: 14px;
+      inset: 3px 9px auto 9px;
+      height: 13px;
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0));
       pointer-events: none;
-      transition: transform 0.12s linear;
     }
 
     html[data-theme="dark"] .liquid-capsule-glint {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0));
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0));
     }
 
     .capsule-foot {
@@ -819,6 +708,7 @@
       font-size: 11.5px;
       color: var(--accent);
       flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
     }
 
     /* Section Headings */
@@ -835,7 +725,7 @@
     .section-kicker {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-family: var(--font-mono);
       font-size: 11.5px;
       letter-spacing: 0.08em;
@@ -850,12 +740,11 @@
       height: 6px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 10px var(--accent-glow);
     }
 
     .section-title {
       margin: 0;
-      font-size: clamp(1.3rem, 2.5vw, 1.58rem);
+      font-size: clamp(1.3rem, 2.5vw, 1.56rem);
       font-weight: 720;
       letter-spacing: -0.025em;
     }
@@ -865,25 +754,27 @@
       color: var(--text-3);
     }
 
-    /* Projects: Flagship + Secondary */
+    /* Projects: Flagship + Three Secondary Cards with Live Data Badges */
     .project-featured {
       display: grid;
-      grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr);
+      grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.96fr);
       gap: 24px;
-      padding: 28px;
+      padding: 26px;
       margin-bottom: 18px;
     }
 
-    .project-featured:hover {
+    .project-featured:hover,
+    .project-card:hover {
       transform: translateY(-3px);
       background: var(--glass-bg-strong);
       box-shadow: var(--shadow-card-hover);
       border-color: var(--accent-border);
     }
 
-    .project-badge-row {
+    .project-top-row {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 14px;
@@ -895,12 +786,42 @@
       gap: 6px;
       padding: 4px 11px;
       border-radius: var(--r-pill);
-      background: linear-gradient(135deg, var(--accent-soft), rgba(99, 102, 241, 0.14));
+      background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       color: var(--accent);
       font-size: 11.5px;
-      font-weight: 620;
+      font-weight: 600;
     }
+
+    .repo-stats {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--stroke-outer);
+      color: var(--text-2);
+      transition: border-color 0.22s ease, color 0.22s ease;
+    }
+
+    .stat-badge.is-ver {
+      color: var(--accent);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .stat-badge svg { width: 12px; height: 12px; flex-shrink: 0; }
 
     .project-id {
       display: flex;
@@ -916,27 +837,22 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--icon-bg, var(--accent-soft));
-      border: 1px solid var(--icon-border, var(--accent-border));
-      color: var(--icon-color, var(--accent));
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
       flex-shrink: 0;
     }
 
-    .project-icon svg {
-      width: 22px;
-      height: 22px;
-    }
+    .project-icon svg { width: 22px; height: 22px; }
 
     .project-name {
       margin: 0;
-      font-size: 1.26rem;
+      font-size: 1.22rem;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
 
-    .project-featured .project-name {
-      font-size: 1.5rem;
-    }
+    .project-featured .project-name { font-size: 1.48rem; }
 
     .project-role {
       font-size: 12.5px;
@@ -945,7 +861,7 @@
     }
 
     .project-desc {
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       font-size: 14px;
       line-height: 1.75;
       color: var(--text-2);
@@ -954,12 +870,12 @@
     .tag-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 20px;
+      gap: 6px;
+      margin-bottom: 18px;
     }
 
     .tag {
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: var(--r-pill);
       font-size: 11.5px;
       font-family: var(--font-mono);
@@ -971,7 +887,7 @@
     .project-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 9px;
       margin-top: auto;
     }
 
@@ -979,20 +895,17 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 14px;
+      padding: 7px 14px;
       border-radius: var(--r-pill);
       font-size: 12.5px;
       font-weight: 560;
       background: var(--glass-bg-subtle);
       border: 1px solid var(--stroke-outer);
       color: var(--text-1);
-      transition: transform 0.25s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      transition: transform 0.24s var(--spring-snappy), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
-    .card-link svg {
-      width: 14px;
-      height: 14px;
-    }
+    .card-link svg { width: 14px; height: 14px; }
 
     .card-link:hover {
       transform: translateY(-1px);
@@ -1012,41 +925,56 @@
       color: #fff;
     }
 
-    /* MagicCube 18-Module Visual Matrix */
+    /* Easter Egg #2 (Semi-hidden): MagicCube 18-Module Interactive Light-Up Matrix */
     .mc-showcase {
+      position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 13px;
       padding: 18px;
-      border-radius: 22px;
+      border-radius: 20px;
       background:
-        radial-gradient(circle at 18% 15%, rgba(59, 130, 246, 0.16), transparent 55%),
-        radial-gradient(circle at 86% 85%, rgba(99, 102, 241, 0.16), transparent 55%),
+        radial-gradient(circle at 18% 15%, rgba(56, 189, 248, 0.14), transparent 55%),
+        radial-gradient(circle at 86% 85%, rgba(6, 182, 212, 0.12), transparent 55%),
         var(--glass-bg-subtle);
       border: 1px solid var(--stroke-outer);
+      user-select: none;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .mc-showcase.is-complete {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-border), 0 0 32px -8px var(--accent-glow);
     }
 
     .mc-showcase-head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
     .mc-count {
       font-family: var(--font-mono);
-      font-size: 1.55rem;
+      font-size: 1.42rem;
       font-weight: 760;
       letter-spacing: -0.03em;
       color: var(--accent);
+      font-variant-numeric: tabular-nums;
     }
 
     .mc-count small {
       font-size: 12px;
       font-weight: 500;
       color: var(--text-2);
-      margin-left: 4px;
+      margin-left: 5px;
+    }
+
+    .mc-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .mc-meta {
@@ -1055,39 +983,96 @@
       color: var(--text-3);
     }
 
+    .mc-reset {
+      font-size: 11px;
+      font-weight: 560;
+      padding: 2px 9px;
+      border-radius: var(--r-pill);
+      background: var(--glass-bg);
+      border: 1px solid var(--stroke-outer);
+      color: var(--text-2);
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.92);
+      transition: opacity 0.2s ease, transform 0.24s var(--spring-snappy), color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mc-reset.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .mc-reset:hover {
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
     .mc-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 7px;
+      touch-action: manipulation;
     }
 
     .mc-cell {
       aspect-ratio: 1;
-      border-radius: 10px;
+      border-radius: 11px;
       background: var(--glass-bg);
       border: 1px solid var(--stroke-light);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 11px;
+      font-weight: 550;
       color: var(--text-3);
-      transition: transform 0.25s var(--ease-spring), border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+      transition:
+        transform 0.26s var(--spring-snappy),
+        border-color 0.2s ease,
+        color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.24s ease;
     }
 
     .mc-cell:hover {
-      transform: translateY(-2px) scale(1.06);
+      transform: translateY(-2px) scale(1.05);
       border-color: var(--accent-border);
-      background: var(--accent-soft);
       color: var(--accent);
+    }
+
+    .mc-cell:active { transform: scale(0.91); }
+
+    .mc-cell.is-lit {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: rgba(255, 255, 255, 0.55);
+      color: #fff;
+      box-shadow: 0 6px 16px -6px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transform: scale(1.03);
+    }
+
+    .mc-showcase.is-complete .mc-cell.is-lit {
+      animation: mcCascade 0.62s var(--spring-bouncy) calc(var(--i, 0) * 28ms) both;
+    }
+
+    @keyframes mcCascade {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16) translateY(-3px); box-shadow: 0 10px 22px -4px var(--accent-glow); }
+      100% { transform: scale(1.03) translateY(0); }
     }
 
     .mc-foot {
       display: flex;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
       font-size: 12px;
       color: var(--text-3);
+    }
+
+    .mc-complete-badge {
+      color: var(--accent);
+      font-weight: 600;
     }
 
     /* Secondary Projects Grid */
@@ -1098,25 +1083,18 @@
     }
 
     .project-card {
-      padding: 22px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
     }
 
-    .project-card:hover {
-      transform: translateY(-3px);
-      background: var(--glass-bg-strong);
-      box-shadow: var(--shadow-card-hover);
-      border-color: var(--accent-border);
-    }
-
     .project-card .project-desc {
       font-size: 13.5px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .projects-more {
-      margin-top: 16px;
+      margin-top: 14px;
       display: flex;
       justify-content: flex-end;
     }
@@ -1126,11 +1104,11 @@
       align-items: center;
       gap: 6px;
       font-size: 13px;
-      font-weight: 550;
+      font-weight: 560;
       color: var(--text-2);
       padding: 6px 12px;
       border-radius: var(--r-pill);
-      transition: color 0.2s ease, background-color 0.2s ease, transform 0.25s var(--ease-spring);
+      transition: color 0.2s ease, background-color 0.2s ease, transform 0.24s var(--spring-snappy);
     }
 
     .text-link:hover {
@@ -1139,13 +1117,11 @@
       transform: translateX(2px);
     }
 
-    .text-link svg {
-      width: 15px;
-      height: 15px;
-    }
+    .text-link svg { width: 15px; height: 15px; }
 
-    /* Content Hub: Moments / Essays / Garden */
+    /* Content Hub: Moments / Essays / Garden + Embedded Interactive Widget */
     .segmented {
+      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -1154,31 +1130,38 @@
       background: var(--glass-bg);
       border: 1px solid var(--stroke-light);
       box-shadow: var(--shadow-card);
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(var(--blur-pill)) saturate(175%);
+      -webkit-backdrop-filter: blur(var(--blur-pill)) saturate(175%);
       max-width: 100%;
       overflow-x: auto;
     }
 
+    .seg-indicator {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      height: calc(100% - 8px);
+      border-radius: var(--r-pill);
+      background: var(--glass-indicator);
+      box-shadow: 0 3px 10px -3px rgba(11, 21, 35, 0.16);
+      pointer-events: none;
+      transition: transform 0.34s var(--spring-smooth), width 0.34s var(--spring-smooth);
+    }
+
     .seg-btn {
+      position: relative;
+      z-index: 1;
       padding: 6px 14px;
       border-radius: var(--r-pill);
       font-size: 12.5px;
       font-weight: 560;
       color: var(--text-2);
       white-space: nowrap;
-      transition: color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+      transition: color 0.2s ease;
     }
 
-    .seg-btn:hover {
-      color: var(--text-1);
-    }
-
-    .seg-btn.is-active {
-      background: var(--glass-indicator);
-      color: var(--text-1);
-      box-shadow: 0 3px 10px -3px rgba(15, 23, 42, 0.16);
-    }
+    .seg-btn:hover,
+    .seg-btn.is-active { color: var(--text-1); }
 
     .content-aggregate {
       display: grid;
@@ -1203,19 +1186,8 @@
       color: var(--text-2);
     }
 
+    .kind-badge,
     .sample-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: var(--r-pill);
-      font-size: 11px;
-      font-weight: 560;
-      background: var(--amber-soft);
-      border: 1px solid var(--amber-border);
-      color: var(--amber);
-    }
-
-    .kind-badge {
       display: inline-flex;
       align-items: center;
       padding: 2px 9px;
@@ -1224,22 +1196,18 @@
       font-weight: 560;
     }
 
-    .kind-moment {
+    .kind-moment,
+    .kind-essay,
+    .kind-garden {
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       color: var(--accent);
     }
 
-    .kind-essay {
-      background: rgba(99, 102, 241, 0.12);
-      border: 1px solid rgba(99, 102, 241, 0.28);
-      color: var(--accent-3);
-    }
-
-    .kind-garden {
-      background: var(--emerald-soft);
-      border: 1px solid var(--emerald-border);
-      color: var(--emerald);
+    .sample-badge {
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--stroke-outer);
+      color: var(--text-3);
     }
 
     .moment-stack, .featured-stack {
@@ -1256,9 +1224,7 @@
       gap: 10px;
     }
 
-    .content-card.is-clickable {
-      cursor: pointer;
-    }
+    .content-card.is-clickable { cursor: pointer; }
 
     .content-card:hover {
       transform: translateY(-2px);
@@ -1293,7 +1259,7 @@
       font-size: 15.5px;
       font-weight: 660;
       letter-spacing: -0.015em;
-      line-height: 1.4;
+      line-height: 1.42;
     }
 
     .content-excerpt {
@@ -1320,7 +1286,92 @@
     .content-read-hint {
       font-size: 12px;
       color: var(--accent);
-      font-weight: 550;
+      font-weight: 560;
+    }
+
+    /* Josh-inspired Embedded Interactive Spring Feel Playground */
+    .spring-embed {
+      margin-top: 2px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--stroke-outer);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spring-embed-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .spring-embed-pills {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .spring-pill {
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+      font-size: 11.5px;
+      font-weight: 560;
+      color: var(--text-2);
+      background: var(--glass-bg);
+      border: 1px solid var(--stroke-outer);
+      transition: transform 0.22s var(--spring-snappy), color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .spring-pill:hover { color: var(--accent); border-color: var(--accent-border); }
+    .spring-pill:active { transform: scale(0.94); }
+    .spring-pill.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .spring-embed-readout {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spring-track {
+      position: relative;
+      height: 36px;
+      border-radius: var(--r-pill);
+      background: var(--glass-bg);
+      border: 1px solid var(--stroke-outer);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 0 6px;
+      overflow: hidden;
+    }
+
+    .spring-track-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      color: var(--text-3);
+      pointer-events: none;
+    }
+
+    .spring-bead {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 4px 12px -2px var(--accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      will-change: transform;
+      pointer-events: none;
     }
 
     .workflow-note {
@@ -1385,39 +1436,14 @@
       justify-content: center;
       background: var(--glass-bg-subtle);
       border: 1px solid var(--stroke-outer);
-      color: var(--text-1);
+      color: var(--accent);
       flex-shrink: 0;
     }
 
-    .connect-icon svg {
-      width: 20px;
-      height: 20px;
-    }
+    .connect-icon svg { width: 20px; height: 20px; }
 
-    .connect-info {
-      min-width: 0;
-    }
-
-    .connect-name-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .connect-name {
-      font-size: 14px;
-      font-weight: 640;
-    }
-
-    .todo-pill {
-      font-size: 10.5px;
-      font-weight: 560;
-      padding: 1px 7px;
-      border-radius: var(--r-pill);
-      background: var(--amber-soft);
-      border: 1px solid var(--amber-border);
-      color: var(--amber);
-    }
+    .connect-info { min-width: 0; }
+    .connect-name { font-size: 14px; font-weight: 640; }
 
     .connect-val {
       display: block;
@@ -1429,6 +1455,8 @@
       text-overflow: ellipsis;
       margin-top: 2px;
     }
+
+    .connect-val:hover { color: var(--accent); }
 
     .connect-actions {
       display: flex;
@@ -1447,13 +1475,10 @@
       background: var(--glass-bg-subtle);
       border: 1px solid var(--stroke-outer);
       color: var(--text-2);
-      transition: transform 0.25s var(--ease-spring), color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      transition: transform 0.24s var(--spring-snappy), color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .icon-btn svg {
-      width: 15px;
-      height: 15px;
-    }
+    .icon-btn svg { width: 15px; height: 15px; }
 
     .icon-btn:hover {
       transform: scale(1.06);
@@ -1462,9 +1487,11 @@
       background: var(--accent-soft);
     }
 
+    .icon-btn:active { transform: scale(0.92); }
+
     /* Footer */
     .footer {
-      margin-top: 32px;
+      margin-top: 30px;
       padding-top: 20px;
       border-top: 1px solid var(--stroke-outer);
       display: flex;
@@ -1501,8 +1528,8 @@
       background: var(--glass-dock);
       border: 1px solid var(--stroke-light);
       box-shadow: var(--shadow-dock);
-      backdrop-filter: blur(28px) saturate(200%);
-      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      backdrop-filter: blur(var(--blur-dock)) saturate(185%);
+      -webkit-backdrop-filter: blur(var(--blur-dock)) saturate(185%);
     }
 
     .dock-indicator {
@@ -1512,8 +1539,8 @@
       height: calc(100% - 10px);
       border-radius: var(--r-pill);
       background: var(--glass-indicator);
-      box-shadow: 0 3px 12px -3px rgba(15, 23, 42, 0.16);
-      transition: transform 0.38s var(--ease-spring), width 0.38s var(--ease-spring);
+      box-shadow: 0 3px 12px -3px rgba(11, 21, 35, 0.16);
+      transition: transform 0.36s var(--spring-smooth), width 0.36s var(--spring-smooth);
       pointer-events: none;
     }
 
@@ -1526,29 +1553,164 @@
       font-weight: 560;
       color: var(--text-2);
       white-space: nowrap;
-      transition: color 0.22s ease;
+      transition: color 0.2s ease;
     }
 
     .dock-link:hover,
-    .dock-link.is-active {
-      color: var(--text-1);
+    .dock-link.is-active { color: var(--text-1); }
+
+    /* Easter Egg #3 (Hidden): Floating Physics Tuner & Gravity Mode Panel */
+    .tuner-panel {
+      position: fixed;
+      right: 20px;
+      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      width: min(320px, calc(100vw - 28px));
+      padding: 18px;
+      z-index: 105;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px) scale(0.96);
+      transition: opacity 0.26s ease, transform 0.34s var(--spring-smooth);
     }
 
-    /* Article Reader Modal */
+    .tuner-panel.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .tuner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .tuner-title {
+      font-size: 13px;
+      font-weight: 660;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tuner-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: var(--r-pill);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+    }
+
+    .tuner-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tuner-row-inline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tuner-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-2);
+    }
+
+    .tuner-label code {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tuner-presets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .tuner-range {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .switch-btn {
+      width: 44px;
+      height: 24px;
+      border-radius: var(--r-pill);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--stroke-outer);
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .switch-btn[aria-checked="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .switch-knob {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      transform: translateX(0);
+      transition: transform 0.28s var(--spring-snappy);
+    }
+
+    .switch-btn[aria-checked="true"] .switch-knob {
+      transform: translateX(20px);
+    }
+
+    .tuner-foot {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .tuner-btn {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: var(--r-pill);
+      font-size: 12px;
+      font-weight: 560;
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--stroke-outer);
+      color: var(--text-1);
+      transition: transform 0.22s var(--spring-snappy), border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tuner-btn:hover { border-color: var(--accent-border); color: var(--accent); }
+    .tuner-btn:active { transform: scale(0.95); }
+
+    /* Reader Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 110;
-      background: rgba(7, 10, 18, 0.48);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(7, 13, 20, 0.48);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.28s ease;
+      transition: opacity 0.24s ease;
     }
 
     .modal-backdrop.is-open {
@@ -1563,7 +1725,7 @@
       overflow-y: auto;
       padding: 26px;
       transform: translateY(14px) scale(0.98);
-      transition: transform 0.32s var(--ease-out-expo);
+      transition: transform 0.32s var(--spring-smooth);
     }
 
     .modal-backdrop.is-open .modal-panel {
@@ -1580,7 +1742,7 @@
 
     .modal-title {
       margin: 8px 0 0;
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
@@ -1591,9 +1753,7 @@
       color: var(--text-2);
     }
 
-    .modal-body p {
-      margin: 0 0 12px;
-    }
+    .modal-body p { margin: 0 0 12px; }
 
     /* Toast */
     .toast {
@@ -1607,14 +1767,14 @@
       background: var(--glass-bg-strong);
       border: 1px solid var(--stroke-light);
       box-shadow: var(--shadow-dock);
-      backdrop-filter: blur(24px) saturate(190%);
-      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      backdrop-filter: blur(var(--blur-pill)) saturate(180%);
+      -webkit-backdrop-filter: blur(var(--blur-pill)) saturate(180%);
       font-size: 13px;
       font-weight: 540;
       color: var(--text-1);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.32s var(--ease-spring);
+      transition: opacity 0.22s ease, transform 0.3s var(--spring-snappy);
     }
 
     .toast.is-show {
@@ -1625,8 +1785,8 @@
     /* Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+      transform: translateY(14px);
+      transition: opacity 0.56s var(--ease-out), transform 0.56s var(--spring-smooth);
     }
 
     .reveal.is-visible {
@@ -1634,56 +1794,45 @@
       transform: translateY(0);
     }
 
-    /* Responsive */
+    /* Responsive + Mobile 60fps Blur Convergence */
     @media (max-width: 860px) {
       .hero,
       .project-featured,
-      .content-aggregate {
-        grid-template-columns: 1fr;
-      }
-
-      .projects-secondary {
-        grid-template-columns: 1fr;
-      }
-
+      .content-aggregate,
+      .projects-secondary,
       .content-list-grid,
       .connect-grid {
         grid-template-columns: 1fr;
       }
 
-      .project-featured {
-        padding: 22px;
+      .project-featured { padding: 22px; }
+    }
+
+    @media (max-width: 768px), (hover: none) and (pointer: coarse) {
+      :root {
+        --blur-card: 10px;
+        --blur-dock: 14px;
+        --blur-pill: 10px;
       }
+      .glass-glow::after { display: none; }
     }
 
     @media (max-width: 560px) {
       .shell {
         padding: 16px 14px calc(114px + env(safe-area-inset-bottom, 0px));
       }
-
-      .topbar {
-        padding: 4px 0 22px;
-      }
-
-      .clock-tz {
-        display: none;
-      }
-
-      .mc-grid {
-        grid-template-columns: repeat(6, 1fr);
-        gap: 5px;
-      }
-
-      .dock-link {
-        padding: 7px 13px;
-        font-size: 12.5px;
-      }
+      .topbar { padding: 4px 0 22px; }
+      .clock-tz { display: none; }
+      .mc-grid { gap: 5px; }
+      .dock-link { padding: 7px 13px; font-size: 12.5px; }
+      .tuner-panel { right: 14px; left: 14px; width: auto; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .orb, .brand-dot::after, h1 { animation: none !important; }
       .reveal { opacity: 1; transform: none; transition: none; }
+      .mc-showcase.is-complete .mc-cell.is-lit,
+      .capsule-ripple.burst { animation: none !important; }
       * { transition-duration: 0.01ms !important; }
     }
   </style>
@@ -1695,16 +1844,12 @@
 
   <div class="ambient" aria-hidden="true">
     <div class="ambient-dots"></div>
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="orb orb-4"></div>
   </div>
 
   <div class="shell">
     <!-- Topbar -->
     <header class="topbar">
-      <a class="pill-glass" href="#top" aria-label="返回顶部">
+      <a class="pill-glass" id="brandPill" href="#top" aria-label="返回顶部">
         <span class="brand-dot" aria-hidden="true"></span>
         <span>muxiaole.top</span>
       </a>
@@ -1726,14 +1871,10 @@
     </header>
 
     <main id="top">
-      <!-- Hero + Liquid Capsule Toy -->
+      <!-- Hero: Left Copy + Right Draggable/Flickable Liquid Capsule -->
       <section class="hero" aria-label="个人简介">
         <div class="hero-main">
-          <div class="hero-badges">
-            <span class="chip chip-accent">Android 开源开发者</span>
-            <span class="chip chip-subtle">交互手感 · 系统定制</span>
-            <span class="chip chip-subtle">UTC+8</span>
-          </div>
+          <span class="hero-tag">Android 开源开发者 · 交互手感与系统定制</span>
 
           <div class="hero-title-row">
             <h1>慕小乐</h1>
@@ -1741,8 +1882,8 @@
           </div>
 
           <p class="hero-lead">
-            偏爱顺手的动效、通透的材质，以及把手机系统改造成自己趁手模样的过程。
-            在这里安放我的 <strong>Android 开源作品</strong>、日常折腾碎片与数字花园。
+            偏爱顺手的弹簧物理、通透的冷调玻璃材质，以及把手机系统改造成趁手模样的过程。
+            这里安放我的 <strong>Android 开源作品</strong>、日常折腾记录与数字花园。
           </p>
 
           <div class="hero-actions">
@@ -1765,14 +1906,14 @@
           </div>
         </div>
 
-        <!-- Interactive Easter Egg: Draggable Liquid Capsule -->
+        <!-- Easter Egg #1 (Bright): Flickable Liquid Capsule with Inertia + Wall Collision + Magnetic Snap -->
         <aside class="glass glass-glow capsule-card" aria-label="液态胶囊交互彩蛋">
           <div class="capsule-head">
             <span class="capsule-label">
               <span class="capsule-label-dot" aria-hidden="true"></span>
-              <span>液态胶囊 · 彩蛋</span>
+              <span>液态胶囊</span>
             </span>
-            <span class="capsule-hint">拖一拖 / 甩一甩</span>
+            <span class="capsule-hint">甩动撞边 · 磁吸回弹</span>
           </div>
 
           <div class="capsule-stage" id="capsuleStage">
@@ -1791,15 +1932,15 @@
               </div>
             </div>
             <div class="capsule-ripple" id="capsuleRipple" aria-hidden="true"></div>
-            <div class="liquid-capsule" id="liquidCapsule" role="slider" tabindex="0" aria-label="可拖拽液态玻璃胶囊" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-valuetext="液态">
+            <div class="liquid-capsule" id="liquidCapsule" role="slider" tabindex="0" aria-label="可拖拽甩动的液态玻璃胶囊" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-valuetext="液态">
               <span class="liquid-capsule-glint" id="capsuleGlint" aria-hidden="true"></span>
               <span id="capsuleText">液态</span>
             </div>
           </div>
 
           <div class="capsule-foot">
-            <span class="capsule-status" id="capsuleStatus">按住胶囊拉伸形变，松手体验弹簧回弹</span>
-            <span class="capsule-meter" id="capsuleMeter">stretch 1.00×</span>
+            <span class="capsule-status" id="capsuleStatus">拖住胶囊用力一甩，试试惯性撞边与磁吸</span>
+            <span class="capsule-meter" id="capsuleMeter">弹润 · 撞边 0</span>
           </div>
         </aside>
       </section>
@@ -1811,14 +1952,23 @@
             <div class="section-kicker">Open Source</div>
             <h2 class="section-title" id="projects-heading">开源作品</h2>
           </div>
-          <span class="section-note">主次分明 · 源码与 Releases 直达</span>
+          <span class="section-note" id="repoSyncNote">静态兜底 · GitHub 数据静默刷新</span>
         </div>
 
         <!-- Flagship Card: MagicCube -->
-        <article class="glass glass-glow project-featured reveal" style="--icon-color: #3b82f6; --icon-bg: rgba(59, 130, 246, 0.14); --icon-border: rgba(59, 130, 246, 0.30);">
+        <article class="glass glass-glow project-featured reveal" data-repo="MagicCube">
           <div style="display:flex; flex-direction:column;">
-            <div class="project-badge-row">
+            <div class="project-top-row">
               <span class="flagship-pill">主推项目 · 18 模块 LSPosed 工具箱</span>
+              <div class="repo-stats" aria-label="仓库数据">
+                <span class="stat-badge" data-stat="stars" title="GitHub Stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3 6.2 20.4l1.1-6.5L2.6 9.3l6.5-.9L12 2.5z"/></svg>
+                  <span data-stat-val>—</span>
+                </span>
+                <span class="stat-badge is-ver" data-stat="version" title="最新版本">
+                  <span data-stat-val>v1.20.1</span>
+                </span>
+              </div>
             </div>
 
             <div class="project-id">
@@ -1843,7 +1993,7 @@
               <span class="tag">LSPosed</span>
               <span class="tag">18 Modules</span>
               <span class="tag">MagicOS</span>
-              <span class="tag">Kotlin / Android</span>
+              <span class="tag">Kotlin</span>
             </div>
 
             <div class="project-links">
@@ -1864,22 +2014,39 @@
             </div>
           </div>
 
-          <div class="mc-showcase" aria-label="MagicCube 18 模块矩阵示意">
+          <!-- Easter Egg #2 (Semi-hidden): Clickable 18-Module Matrix -->
+          <div class="mc-showcase" id="mcShowcase" aria-label="MagicCube 18 模块可点亮矩阵">
             <div class="mc-showcase-head">
-              <div class="mc-count">18<small>独立模块</small></div>
-              <span class="mc-meta">Hook · Modular</span>
+              <div class="mc-count">
+                <span id="mcLitCount">0</span>/18<small>模块点亮</small>
+              </div>
+              <div class="mc-actions">
+                <button class="mc-reset" id="mcReset" type="button">重置</button>
+                <span class="mc-meta" id="mcMeta">点亮试玩</span>
+              </div>
             </div>
-            <div class="mc-grid" id="mcGrid" aria-hidden="true"></div>
+            <div class="mc-grid" id="mcGrid" role="group" aria-label="MagicCube 18 个可切换模块"></div>
             <div class="mc-foot">
-              <span>按需启用 · 模块解耦</span>
-              <span>持续迭代中</span>
+              <span id="mcFootText">点按或划过模块开关，全亮有小惊喜</span>
+              <span class="mc-meta">Hook · Modular</span>
             </div>
           </div>
         </article>
 
         <!-- Secondary Cards: Marea / TiebaLite / LiquidTab -->
         <div class="projects-secondary">
-          <article class="glass glass-glow project-card reveal" style="--icon-color: #0ea5e9; --icon-bg: rgba(14, 165, 233, 0.14); --icon-border: rgba(14, 165, 233, 0.30);">
+          <article class="glass glass-glow project-card reveal" data-repo="Marea">
+            <div class="project-top-row">
+              <div class="repo-stats" aria-label="Marea 仓库数据">
+                <span class="stat-badge" data-stat="stars" title="GitHub Stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3 6.2 20.4l1.1-6.5L2.6 9.3l6.5-.9L12 2.5z"/></svg>
+                  <span data-stat-val>2</span>
+                </span>
+                <span class="stat-badge is-ver" data-stat="version" title="最新版本">
+                  <span data-stat-val>v1.11.0</span>
+                </span>
+              </div>
+            </div>
             <div class="project-id">
               <span class="project-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1893,7 +2060,7 @@
               </div>
             </div>
             <p class="project-desc">
-              采用 MIUIX 与液态玻璃质感的轻量 Android 浏览器，集成广告拦截、油猴脚本支持与清爽排版。
+              采用 MIUIX 与液态玻璃质感的轻量 Android 浏览器，集成去广告引擎、油猴脚本支持与清爽阅读体验。
             </p>
             <div class="tag-row">
               <span class="tag">MIUIX</span>
@@ -1918,7 +2085,18 @@
             </div>
           </article>
 
-          <article class="glass glass-glow project-card reveal" style="--icon-color: #6366f1; --icon-bg: rgba(99, 102, 241, 0.14); --icon-border: rgba(99, 102, 241, 0.30);">
+          <article class="glass glass-glow project-card reveal" data-repo="TiebaLite">
+            <div class="project-top-row">
+              <div class="repo-stats" aria-label="TiebaLite 仓库数据">
+                <span class="stat-badge" data-stat="stars" title="GitHub Stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3 6.2 20.4l1.1-6.5L2.6 9.3l6.5-.9L12 2.5z"/></svg>
+                  <span data-stat-val>0</span>
+                </span>
+                <span class="stat-badge is-ver" data-stat="version" title="版本状态">
+                  <span data-stat-val>Kotlin</span>
+                </span>
+              </div>
+            </div>
             <div class="project-id">
               <span class="project-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1957,7 +2135,18 @@
             </div>
           </article>
 
-          <article class="glass glass-glow project-card reveal" style="--icon-color: #06b6d4; --icon-bg: rgba(6, 182, 212, 0.14); --icon-border: rgba(6, 182, 212, 0.30);">
+          <article class="glass glass-glow project-card reveal" data-repo="LiquidTab">
+            <div class="project-top-row">
+              <div class="repo-stats" aria-label="LiquidTab 仓库数据">
+                <span class="stat-badge" data-stat="stars" title="GitHub Stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3 6.2 20.4l1.1-6.5L2.6 9.3l6.5-.9L12 2.5z"/></svg>
+                  <span data-stat-val>0</span>
+                </span>
+                <span class="stat-badge is-ver" data-stat="version" title="最新版本">
+                  <span data-stat-val>v3.1.1</span>
+                </span>
+              </div>
+            </div>
             <div class="project-id">
               <span class="project-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1971,12 +2160,12 @@
               </div>
             </div>
             <p class="project-desc">
-              探索半透明折射、悬浮阴影与跟手拖拽形变的悬浮底栏组件，也是本页液态胶囊交互的灵感来源。
+              为 Android 应用注入悬浮液态玻璃导航底栏的 LSPosed 模块，探索半透明折射与跟手形变手感。
             </p>
             <div class="tag-row">
+              <span class="tag">LSPosed</span>
               <span class="tag">Liquid Glass</span>
               <span class="tag">Spring</span>
-              <span class="tag">Floating Bar</span>
             </div>
             <div class="project-links">
               <a class="card-link" href="https://github.com/Yuxiximyxx/LiquidTab" target="_blank" rel="noopener noreferrer">
@@ -2007,7 +2196,7 @@
         </div>
       </section>
 
-      <!-- Content Section: Moments + Essays + Digital Garden -->
+      <!-- Content Section: Moments / Essays / Digital Garden -->
       <section id="content" aria-labelledby="content-heading">
         <div class="section-head reveal">
           <div>
@@ -2015,6 +2204,7 @@
             <h2 class="section-title" id="content-heading">轻动态 · 随笔 · 数字花园</h2>
           </div>
           <div class="segmented" role="tablist" aria-label="内容分区切换" id="contentTabs">
+            <div class="seg-indicator" id="segIndicator" aria-hidden="true"></div>
             <button class="seg-btn is-active" type="button" role="tab" aria-selected="true" data-tab="home">首页聚合</button>
             <button class="seg-btn" type="button" role="tab" aria-selected="false" data-tab="moments">轻动态</button>
             <button class="seg-btn" type="button" role="tab" aria-selected="false" data-tab="essays">随笔</button>
@@ -2025,7 +2215,7 @@
         <div id="contentMount" class="reveal"></div>
 
         <div class="glass workflow-note reveal">
-          <span>当前内容为占位示例（已逐条标注 <strong>示例</strong>），后续随手丢碎片给 AI 整理归档即可更新。</span>
+          <span>当前内容为占位示例（已标注 <strong>示例</strong>），后续随手丢碎片即可更新归档。</span>
           <span>数据入口：<code>CONTENT_DATA</code></span>
         </div>
       </section>
@@ -2037,7 +2227,7 @@
             <div class="section-kicker">Connect</div>
             <h2 class="section-title" id="connect-heading">入口与联系</h2>
           </div>
-          <span class="section-note">公开社交入口 · 欢迎交流折腾</span>
+          <span class="section-note">公开社交与联系入口</span>
         </div>
 
         <div class="connect-grid reveal">
@@ -2050,9 +2240,7 @@
                 </svg>
               </span>
               <div class="connect-info">
-                <div class="connect-name-row">
-                  <span class="connect-name">GitHub</span>
-                </div>
+                <div class="connect-name">GitHub</div>
                 <a class="connect-val" href="https://github.com/Yuxiximyxx" target="_blank" rel="noopener noreferrer">github.com/Yuxiximyxx</a>
               </div>
             </div>
@@ -2071,6 +2259,35 @@
             </div>
           </div>
 
+          <!-- CoolApk -->
+          <div class="glass glass-glow connect-card">
+            <div class="connect-main">
+              <span class="connect-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M14.6 9.1a3.8 3.8 0 1 0 0 5.8"/>
+                </svg>
+              </span>
+              <div class="connect-info">
+                <div class="connect-name">酷安</div>
+                <a class="connect-val" href="https://www.coolapk.com/u/31528426" target="_blank" rel="noopener noreferrer">coolapk.com/u/31528426</a>
+              </div>
+            </div>
+            <div class="connect-actions">
+              <a class="icon-btn" href="https://www.coolapk.com/u/31528426" target="_blank" rel="noopener noreferrer" aria-label="访问酷安主页" title="访问酷安主页">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9"/>
+                </svg>
+              </a>
+              <button class="icon-btn" type="button" data-copy="https://www.coolapk.com/u/31528426" aria-label="复制酷安链接" title="复制链接">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
           <!-- Email -->
           <div class="glass glass-glow connect-card">
             <div class="connect-main">
@@ -2081,9 +2298,7 @@
                 </svg>
               </span>
               <div class="connect-info">
-                <div class="connect-name-row">
-                  <span class="connect-name">公开邮箱</span>
-                </div>
+                <div class="connect-name">邮箱</div>
                 <a class="connect-val" href="mailto:yuxxmyxx@gmail.com">yuxxmyxx@gmail.com</a>
               </div>
             </div>
@@ -2102,54 +2317,31 @@
             </div>
           </div>
 
-          <!-- CoolApk (Placeholder) -->
-          <div class="glass glass-glow connect-card">
-            <div class="connect-main">
-              <span class="connect-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="9"/>
-                  <path d="M14.5 9.2a3.8 3.8 0 1 0 0 5.6"/>
-                </svg>
-              </span>
-              <div class="connect-info">
-                <div class="connect-name-row">
-                  <span class="connect-name">酷安</span>
-                  <span class="todo-pill">待填</span>
-                </div>
-                <a class="connect-val" href="https://www.coolapk.com/u/31528426" data-placeholder="酷安主页链接待填">coolapk.com/u/31528426</a>
-              </div>
-            </div>
-            <div class="connect-actions">
-              <a class="icon-btn" href="https://www.coolapk.com/u/31528426" aria-label="酷安主页" title="酷安主页">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17 17 7M8 7h9v9"/>
-                </svg>
-              </a>
-            </div>
-          </div>
-
           <!-- AI Assistant Email -->
           <div class="glass glass-glow connect-card">
             <div class="connect-main">
               <span class="connect-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m21 5-3.2 14.5a1 1 0 0 1-1.56.6L11.8 17l-2.6 2.2a.8.8 0 0 1-1.3-.62v-3.7L18 7.5 7.4 13.7 3.5 12.4a.8.8 0 0 1 .02-1.52L19.8 4.3A.9.9 0 0 1 21 5z"/>
+                  <path d="M12 3 14.4 8.6 20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3z"/>
                 </svg>
               </span>
               <div class="connect-info">
-                <div class="connect-name-row">
-                  <span class="connect-name">AI 助手邮箱</span>
-                  <span class="todo-pill">待填</span>
-                </div>
+                <div class="connect-name">AI 助手邮箱</div>
                 <a class="connect-val" href="mailto:ilkeyou@muse.ai">ilkeyou@muse.ai</a>
               </div>
             </div>
             <div class="connect-actions">
-              <a class="icon-btn" href="mailto:ilkeyou@muse.ai" aria-label="AI 助手邮箱" title="AI 助手邮箱">
+              <a class="icon-btn" href="mailto:ilkeyou@muse.ai" aria-label="发送邮件给 AI 助手" title="发送邮件">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7 17 17 7M8 7h9v9"/>
                 </svg>
               </a>
+              <button class="icon-btn" type="button" data-copy="ilkeyou@muse.ai" aria-label="复制 AI 助手邮箱" title="复制邮箱">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
             </div>
           </div>
         </div>
@@ -2157,7 +2349,7 @@
 
       <footer class="footer">
         <span>慕小乐 · yuxxmyxx</span>
-        <span class="footer-mono">UTC+8 · Single-File Liquid Glass</span>
+        <span class="footer-mono">UTC+8 · Liquid Glass × Spring Physics</span>
       </footer>
     </main>
   </div>
@@ -2172,6 +2364,52 @@
       <a class="dock-link" href="#connect" data-nav="connect">入口</a>
     </div>
   </nav>
+
+  <!-- Easter Egg #3 (Hidden): Physics Tuner & Gravity Mode Drawer -->
+  <aside class="glass tuner-panel" id="tunerPanel" role="dialog" aria-label="物理调参面板" aria-hidden="true">
+    <div class="tuner-head">
+      <span class="tuner-title">
+        <span>物理调参</span>
+        <span class="tuner-badge">LAB</span>
+      </span>
+      <button class="icon-btn" id="tunerClose" type="button" aria-label="关闭调参面板" title="关闭 (Esc)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="tuner-row">
+      <div class="tuner-label"><span>弹簧档位</span><code id="tunerPresetName">弹润</code></div>
+      <div class="tuner-presets" id="tunerPresets">
+        <button class="spring-pill" type="button" data-preset="snappy">轻快</button>
+        <button class="spring-pill" type="button" data-preset="smooth">顺滑</button>
+        <button class="spring-pill is-active" type="button" data-preset="bouncy">弹润</button>
+      </div>
+    </div>
+
+    <div class="tuner-row">
+      <label class="tuner-label" for="tunerStiffness"><span>刚度 Stiffness</span><code id="valStiffness">200</code></label>
+      <input class="tuner-range" id="tunerStiffness" type="range" min="100" max="520" step="10" value="200">
+    </div>
+
+    <div class="tuner-row">
+      <label class="tuner-label" for="tunerDamping"><span>阻尼 Damping</span><code id="valDamping">15</code></label>
+      <input class="tuner-range" id="tunerDamping" type="range" min="8" max="42" step="1" value="15">
+    </div>
+
+    <div class="tuner-row-inline">
+      <span class="tuner-label" style="margin:0;"><span>重力模式 Gravity</span></span>
+      <button class="switch-btn" id="gravitySwitch" type="button" role="switch" aria-checked="false" aria-label="切换重力模式">
+        <span class="switch-knob"></span>
+      </button>
+    </div>
+
+    <div class="tuner-foot">
+      <button class="tuner-btn" id="tunerImpulse" type="button">抛一下胶囊</button>
+      <button class="tuner-btn" id="tunerReset" type="button">恢复默认</button>
+    </div>
+  </aside>
 
   <!-- Reader Modal for Essays & Garden -->
   <div class="modal-backdrop" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
@@ -2195,9 +2433,7 @@
 
   <script>
     /* =====================================================================
-     * CONTENT_DATA（主人丢碎片给 AI 整理更新时，只需维护此结构即可）
-     * 三分结构：moments（轻动态）/ essays（随笔）/ garden（数字花园）
-     * featured: true 的随笔或数字花园条目会出现在首页聚合的「精选」栏
+     * CONTENT_DATA（轻动态 / 随笔 / 数字花园三分结构）
      * ===================================================================== */
     const CONTENT_DATA = {
       moments: [
@@ -2205,22 +2441,22 @@
           id: 'm-1',
           date: '示例 · 近期',
           sample: true,
-          text: '把液态玻璃底栏的拖拽阻尼又微调了一轮：稍微降低回弹刚度、拉长高光滞后，手指离开屏幕那一刻的手感舒服多了。',
+          text: '把液态玻璃底栏的拖拽阻尼又微调了一轮：放低一点回弹刚度、加上撞边减速反馈，手指离屏那一刻的跟手感舒服多了。',
           tags: ['LiquidTab', '交互手感']
         },
         {
           id: 'm-2',
           date: '示例 · 近期',
           sample: true,
-          text: 'MagicCube 的 18 个模块拆成完全独立的配置边界后，排查系统版本升级带来的 Hook 变动省心了一大半。',
+          text: 'MagicCube 的 18 个模块拆成独立配置边界后，排查系统小版本升级带来的 Hook 变动省心了一大半。',
           tags: ['MagicCube', 'LSPosed']
         },
         {
           id: 'm-3',
           date: '示例 · 近期',
           sample: true,
-          text: '随手记：主页以后不写长篇后台，平时把想法和截图碎片丢给 AI，直接整理进轻动态、随笔和数字花园。',
-          tags: ['主页维护', '碎片归档']
+          text: '随手记：主页保持单文件零依赖，平时把想法碎片整理进轻动态、随笔和数字花园，不折腾重型后台。',
+          tags: ['主页维护', '数字花园']
         }
       ],
       essays: [
@@ -2230,12 +2466,12 @@
           sample: true,
           featured: true,
           title: '为什么我执着于 Android 上的「液态玻璃」手感',
-          excerpt: '从静态高斯模糊到跟手形变，材质本身只是起点，真正让人愿意反复触碰的是物理反馈与克制的留白。',
+          excerpt: '从静态高斯模糊到弹簧物理反馈，材质本身只是起点，真正让人愿意反复触碰的是克制的留白与跟手的形变。',
           tags: ['设计思考', 'Liquid Glass'],
           body: [
             '这是一篇占位示例随笔，用来展示主页「随笔」板块的排版与阅读弹层效果。',
-            '在做 Marea 和 LiquidTab 的过程中，我发现单靠模糊半径和半透明背景并不足以撑起「液态」的观感：高光描边需要有方向，拖拽时的拉伸与回弹需要有接近真实液滴的阻尼。',
-            '后续我会把日常打磨动效、手势曲线与系统视觉适配的真实思考，通过碎片整理的方式陆续替换到这里。'
+            '在做 Marea 和 LiquidTab 的过程中，单靠模糊半径和半透明背景并不足以撑起「液态」的观感：冷调玻璃需要干净的边缘高光，拖拽与甩动需要真实的惯性与弹簧阻尼。',
+            '后续会把日常打磨动效、手势曲线与系统视觉适配的真实思考陆续整理到这里。'
           ]
         },
         {
@@ -2258,14 +2494,15 @@
           date: '示例 · 常青笔记',
           sample: true,
           featured: true,
-          title: '弹簧动效参数备忘：stiffness 与 damping 的体感边界',
-          excerpt: '记录几种在移动端高频手势中顺手的弹簧参数组合，以及拖拽形变时的视觉安全区间。',
-          tags: ['数字花园', '动效参数'],
+          hasSpringWidget: true,
+          title: '弹簧动效参数备忘：轻快 / 顺滑 / 弹润三档手感',
+          excerpt: '在移动端高频手势里，把弹簧收敛成三档预设比到处手写贝塞尔更统一。下面可以直接点按轨道感受区别：',
+          tags: ['数字花园', '弹簧物理'],
           body: [
-            '这是一条数字花园占位示例笔记。数字花园适合安放持续生长、随时补充的经验卡片与技术备忘。',
-            '1) 轻触回弹：偏高刚度、适中阻尼，利落不拖泥带水；',
-            '2) 拖拽形变：适当引入速度相关的 stretch 与反向 squash，保持面积近似守恒，观感会更自然；',
-            '3) 高光折射：让顶部的 specular 随位移做轻微反向偏移，能立刻增强玻璃厚度感。'
+            '这是一条数字花园占位示例笔记，内嵌了可实时试玩的三档弹簧对照轨道。',
+            '1) 轻快 (k=420, d=32)：利落干脆，几乎无多余过冲，适合按钮、开关与模块矩阵；',
+            '2) 顺滑 (k=260, d=26)：过渡柔和、落点精准，适合悬浮底栏指示器与分段切换；',
+            '3) 弹润 (k=200, d=15)：保留适度过冲与液态张力，适合可拖拽胶囊与物理彩蛋。'
           ]
         },
         {
@@ -2284,10 +2521,50 @@
       ]
     };
 
-    (function () {
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* =====================================================================
+     * PROJECTS_FALLBACK（静态兜底，GitHub API 静默刷新并写入 localStorage）
+     * ===================================================================== */
+    const PROJECTS_FALLBACK = {
+      MagicCube: { stars: null, version: 'v1.20.1' },
+      Marea:     { stars: 2,    version: 'v1.11.0' },
+      TiebaLite: { stars: 0,    version: 'Kotlin'  },
+      LiquidTab: { stars: 0,    version: 'v3.1.1'  }
+    };
 
-      /* 1. Theme Toggle (Follow System + Manual Switch) */
+    /* Three-tier spring presets */
+    const SPRING_PRESETS = {
+      snappy: { name: '轻快', stiffness: 420, damping: 32, mass: 0.85 },
+      smooth: { name: '顺滑', stiffness: 260, damping: 26, mass: 1.0  },
+      bouncy: { name: '弹润', stiffness: 200, damping: 15, mass: 1.0  }
+    };
+
+    (function () {
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const finePointerQuery = window.matchMedia('(pointer: fine)');
+      const prefersReducedMotion = () => reducedMotionQuery.matches;
+
+      /* Shared spring integrator (semi-implicit Euler with clamped dt) */
+      function stepSpring(pos, vel, target, stiffness, damping, mass, dt) {
+        const force = -stiffness * (pos - target) - damping * vel;
+        const acc = force / mass;
+        const nextVel = vel + acc * dt;
+        const nextPos = pos + nextVel * dt;
+        return [nextPos, nextVel];
+      }
+
+      /* 1. Toast Helper */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-show');
+        }, 2200);
+      }
+
+      /* 2. Theme Toggle (Follow System + Manual Override) */
       const root = document.documentElement;
       const themeBtn = document.getElementById('themeToggle');
       const mediaDark = window.matchMedia('(prefers-color-scheme: dark)');
@@ -2296,18 +2573,15 @@
         root.dataset.theme = theme;
         root.dataset.themeMode = persist ? 'manual' : 'system';
         try {
-          if (persist) {
-            localStorage.setItem('muxiaole-theme', theme);
-          } else {
-            localStorage.removeItem('muxiaole-theme');
-          }
+          if (persist) localStorage.setItem('muxiaole-theme', theme);
+          else localStorage.removeItem('muxiaole-theme');
         } catch (e) {}
       }
 
       themeBtn.addEventListener('click', function () {
         const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
         applyTheme(next, true);
-        showToast(next === 'dark' ? '已切换为深色液态玻璃' : '已切换为浅色液态玻璃');
+        showToast(next === 'dark' ? '已切换为深色冷调玻璃' : '已切换为浅色冷调玻璃');
       });
 
       themeBtn.addEventListener('contextmenu', function (e) {
@@ -2322,7 +2596,7 @@
         }
       });
 
-      /* 2. Live UTC+8 Clock */
+      /* 3. Live UTC+8 Clock */
       const clockEl = document.getElementById('clockTime');
       const clockFormatter = new Intl.DateTimeFormat('zh-CN', {
         timeZone: 'Asia/Shanghai',
@@ -2338,57 +2612,24 @@
       updateClock();
       setInterval(updateClock, 1000);
 
-      /* 3. MagicCube 18-Module Matrix */
-      const mcGrid = document.getElementById('mcGrid');
-      if (mcGrid) {
-        const frag = document.createDocumentFragment();
-        for (let i = 1; i <= 18; i++) {
-          const cell = document.createElement('div');
-          cell.className = 'mc-cell';
-          cell.textContent = String(i).padStart(2, '0');
-          frag.appendChild(cell);
-        }
-        mcGrid.appendChild(frag);
-      }
-
-      /* 4. Toast Helper */
-      const toastEl = document.getElementById('toast');
-      let toastTimer = null;
-      function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add('is-show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toastEl.classList.remove('is-show');
-        }, 2200);
-      }
-
-      /* 5. Copy & Placeholder Links */
+      /* 4. Copy Links */
       document.addEventListener('click', function (e) {
         const copyBtn = e.target.closest('[data-copy]');
-        if (copyBtn) {
-          const text = copyBtn.getAttribute('data-copy');
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(function () {
-              showToast('已复制：' + text);
-            }).catch(function () {
-              showToast('复制失败，请手动复制');
-            });
-          } else {
-            showToast('请手动复制：' + text);
-          }
-          return;
-        }
-
-        const placeholder = e.target.closest('[data-placeholder]');
-        if (placeholder) {
-          e.preventDefault();
-          showToast(placeholder.getAttribute('data-placeholder'));
+        if (!copyBtn) return;
+        const text = copyBtn.getAttribute('data-copy');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('已复制：' + text);
+          }).catch(function () {
+            showToast('复制失败，请手动复制');
+          });
+        } else {
+          showToast('请手动复制：' + text);
         }
       });
 
-      /* 6. Specular Pointer Glow on Glass Cards */
-      if (!prefersReducedMotion) {
+      /* 5. Specular Pointer Glow (Desktop fine pointer only, saves mobile GPU) */
+      if (finePointerQuery.matches && !prefersReducedMotion()) {
         document.addEventListener('pointermove', function (e) {
           const card = e.target.closest('.glass-glow');
           if (!card) return;
@@ -2398,8 +2639,84 @@
         }, { passive: true });
       }
 
-      /* 7. Interactive Easter Egg: Draggable Liquid Capsule with Spring Physics */
-      (function initLiquidCapsule() {
+      /* 6. GitHub Live Stats (Static Fallback + Silent API Refresh + localStorage Cache) */
+      (function initRepoStats() {
+        const CACHE_KEY = 'muxiaole-gh-stats-v1';
+        const CACHE_TTL = 60 * 60 * 1000; // 60 minutes
+        const REPOS = Object.keys(PROJECTS_FALLBACK);
+        const syncNote = document.getElementById('repoSyncNote');
+
+        function applyRepoUI(data, sourceLabel) {
+          REPOS.forEach(function (name) {
+            const card = document.querySelector('[data-repo="' + name + '"]');
+            if (!card) return;
+            const info = data[name] || PROJECTS_FALLBACK[name];
+            const starEl = card.querySelector('[data-stat="stars"] [data-stat-val]');
+            const verEl = card.querySelector('[data-stat="version"] [data-stat-val]');
+            if (starEl && info.stars !== null && info.stars !== undefined) {
+              starEl.textContent = String(info.stars);
+            }
+            if (verEl && info.version) {
+              verEl.textContent = info.version;
+            }
+          });
+          if (syncNote && sourceLabel) {
+            syncNote.textContent = sourceLabel;
+          }
+        }
+
+        let cached = null;
+        try {
+          const raw = localStorage.getItem(CACHE_KEY);
+          if (raw) cached = JSON.parse(raw);
+        } catch (e) {}
+
+        if (cached && cached.data) {
+          applyRepoUI(cached.data, 'GitHub 数据已缓存 · 源码与 Releases 直达');
+          if (Date.now() - cached.ts < CACHE_TTL) return;
+        } else {
+          applyRepoUI(PROJECTS_FALLBACK);
+        }
+
+        // Silent background refresh: 1 call for all repos + parallel release tags
+        const merged = {};
+        REPOS.forEach(function (r) {
+          merged[r] = Object.assign({}, PROJECTS_FALLBACK[r], cached && cached.data ? cached.data[r] : {});
+        });
+
+        fetch('https://api.github.com/users/Yuxiximyxx/repos?per_page=50', {
+          headers: { Accept: 'application/vnd.github+json' }
+        }).then(function (res) {
+          if (!res.ok) throw new Error('rate-limited');
+          return res.json();
+        }).then(function (list) {
+          if (!Array.isArray(list)) return;
+          list.forEach(function (item) {
+            if (merged[item.name]) {
+              if (typeof item.stargazers_count === 'number') {
+                merged[item.name].stars = item.stargazers_count;
+              }
+            }
+          });
+          return Promise.allSettled(REPOS.map(function (repo) {
+            return fetch('https://api.github.com/repos/Yuxiximyxx/' + repo + '/releases/latest', {
+              headers: { Accept: 'application/vnd.github+json' }
+            }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rel) {
+              if (rel && rel.tag_name) merged[repo].version = rel.tag_name;
+            }).catch(function () {});
+          }));
+        }).then(function () {
+          applyRepoUI(merged, 'GitHub 数据已静默同步 · 源码与 Releases 直达');
+          try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: merged }));
+          } catch (e) {}
+        }).catch(function () {
+          // Silently keep fallback / cached data
+        });
+      })();
+
+      /* 7. Easter Egg #1 (Bright): Flickable Liquid Capsule (Inertia + Wall Bounce + Magnetic Snap + Gravity Mode) */
+      const capsulePhysics = (function initLiquidCapsule() {
         const stage = document.getElementById('capsuleStage');
         const capsule = document.getElementById('liquidCapsule');
         const glint = document.getElementById('capsuleGlint');
@@ -2410,43 +2727,60 @@
         const anchorEls = Array.from(stage.querySelectorAll('.capsule-anchor'));
         const labels = ['手感', '液态', '定制'];
 
-        let activeIndex = 1;
-        let dragging = false;
-        let pointerId = null;
-        let startX = 0;
-        let startY = 0;
-        let originX = 0;
-        let originY = 0;
-        let x = 0;
-        let y = 0;
-        let vx = 0;
-        let vy = 0;
-        let targetX = 0;
-        let targetY = 0;
-        let burstReady = true;
-        let playCount = 0;
+        const state = {
+          presetKey: 'bouncy',
+          stiffness: SPRING_PRESETS.bouncy.stiffness,
+          damping: SPRING_PRESETS.bouncy.damping,
+          mass: SPRING_PRESETS.bouncy.mass,
+          gravity: false,
+          activeIndex: 1,
+          dragging: false,
+          gliding: false,
+          pointerId: null,
+          x: 0,
+          y: 0,
+          vx: 0,
+          vy: 0,
+          targetX: 0,
+          targetY: 0,
+          lastClientX: 0,
+          lastClientY: 0,
+          lastMoveTime: 0,
+          squashX: 1,
+          squashY: 1,
+          bounces: 0,
+          rafId: null,
+          lastFrameTime: 0
+        };
+
+        function getBounds() {
+          const halfW = Math.max(40, (stage.clientWidth - capsule.offsetWidth) * 0.5 - 6);
+          const halfH = Math.max(26, (stage.clientHeight - capsule.offsetHeight) * 0.5 - 6);
+          return { halfW: halfW, halfH: halfH };
+        }
 
         function getAnchorX(index) {
-          const span = Math.max(46, Math.min(stage.clientWidth * 0.28, 108));
+          const span = Math.max(48, Math.min(stage.clientWidth * 0.29, 108));
           return (index - 1) * span;
         }
 
-        function setAnchor(index, announce) {
-          activeIndex = Math.max(0, Math.min(2, index));
-          targetX = getAnchorX(activeIndex);
-          targetY = 0;
-          textEl.textContent = labels[activeIndex];
-          capsule.setAttribute('aria-valuenow', String(activeIndex));
-          capsule.setAttribute('aria-valuetext', labels[activeIndex]);
-          anchorEls.forEach(function (el, idx) {
-            el.classList.toggle('is-active', idx === activeIndex);
-          });
-          if (announce) {
-            statusEl.textContent = '吸附至「' + labels[activeIndex] + '」· 已把玩 ' + playCount + ' 次';
-          }
+        function updateMeter() {
+          const modeName = state.gravity ? '重力' : (SPRING_PRESETS[state.presetKey] ? SPRING_PRESETS[state.presetKey].name : '自定义');
+          meterEl.textContent = modeName + ' · 撞边 ' + state.bounces;
+        }
+
+        function flashWall(side) {
+          const cls = 'hit-' + side;
+          stage.classList.remove('hit-left', 'hit-right', 'hit-top', 'hit-bottom');
+          stage.classList.add(cls);
+          clearTimeout(stage._hitTimer);
+          stage._hitTimer = setTimeout(function () {
+            stage.classList.remove(cls);
+          }, 180);
         }
 
         function triggerRipple(px, py) {
+          if (prefersReducedMotion()) return;
           ripple.style.left = 'calc(50% + ' + px.toFixed(1) + 'px)';
           ripple.style.top = 'calc(50% + ' + py.toFixed(1) + 'px)';
           ripple.classList.remove('burst');
@@ -2454,126 +2788,277 @@
           ripple.classList.add('burst');
         }
 
-        function renderCapsule() {
-          const dx = dragging ? (x - originX) : vx * 3.2;
-          const dy = dragging ? (y - originY) : vy * 3.2;
-          const dist = Math.hypot(dx, dy);
-          const stretch = Math.min(1 + dist * 0.0046, 1.38);
-          const squash = Math.max(1 / Math.sqrt(stretch), 0.78);
-          const angle = dist > 2 ? Math.atan2(dy, dx) : 0;
-          const deg = (angle * 180) / Math.PI;
-          const tilt = Math.max(-14, Math.min(14, (dragging ? dx : vx * 4) * 0.12));
-
-          // Liquid morphing border radius
-          const rA = Math.round(999 - Math.min(dist * 0.4, 30));
-          capsule.style.borderRadius = rA + 'px';
-
-          if (prefersReducedMotion) {
-            capsule.style.transform = 'translate3d(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px, 0)';
-          } else {
-            // Directional stretch along movement vector with subtle counter-rotation for text readability
-            capsule.style.transform =
-              'translate3d(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px, 0) ' +
-              'rotate(' + tilt.toFixed(2) + 'deg) ' +
-              'scale(' + stretch.toFixed(3) + ', ' + squash.toFixed(3) + ')';
-            glint.style.transform = 'translate3d(' + (-dx * 0.06).toFixed(1) + 'px, ' + (-dy * 0.05).toFixed(1) + 'px, 0)';
+        function setAnchor(index, announce) {
+          state.activeIndex = Math.max(0, Math.min(2, index));
+          state.targetX = getAnchorX(state.activeIndex);
+          state.targetY = 0;
+          textEl.textContent = labels[state.activeIndex];
+          capsule.setAttribute('aria-valuenow', String(state.activeIndex));
+          capsule.setAttribute('aria-valuetext', labels[state.activeIndex]);
+          anchorEls.forEach(function (el, idx) {
+            el.classList.toggle('is-active', idx === state.activeIndex);
+          });
+          if (announce) {
+            statusEl.textContent = '磁吸至「' + labels[state.activeIndex] + '」· 试试用力甩向边缘';
           }
-
-          meterEl.textContent = 'stretch ' + stretch.toFixed(2) + '×';
-
-          if (dragging && stretch > 1.24 && burstReady) {
-            burstReady = false;
-            triggerRipple(x, y);
-            statusEl.textContent = '液态张力拉满 · 松手回弹！';
-          }
+          updateMeter();
         }
 
-        function tick() {
-          if (!dragging) {
-            const stiffness = 0.15;
-            const damping = 0.76;
-            const ax = (targetX - x) * stiffness;
-            const ay = (targetY - y) * stiffness;
-            vx = (vx + ax) * damping;
-            vy = (vy + ay) * damping;
-            x += vx;
-            y += vy;
-
-            if (Math.abs(targetX - x) < 0.08 && Math.abs(targetY - y) < 0.08 && Math.abs(vx) < 0.05 && Math.abs(vy) < 0.05) {
-              x = targetX;
-              y = targetY;
-              vx = 0;
-              vy = 0;
+        function findNearestAnchor(px) {
+          let nearest = 1;
+          let minD = Infinity;
+          for (let i = 0; i < 3; i++) {
+            const d = Math.abs(px - getAnchorX(i));
+            if (d < minD) {
+              minD = d;
+              nearest = i;
             }
           }
+          return nearest;
+        }
+
+        function renderCapsule() {
+          if (prefersReducedMotion()) {
+            capsule.style.transform = 'translate3d(' + state.x.toFixed(1) + 'px, ' + state.y.toFixed(1) + 'px, 0)';
+            return;
+          }
+          const speed = Math.hypot(state.vx, state.vy);
+          const velStretch = Math.min(1 + speed * 0.00018, 1.24);
+          const velSquash = 1 / Math.sqrt(velStretch);
+          const sx = velStretch * state.squashX;
+          const sy = velSquash * state.squashY;
+          const tilt = Math.max(-14, Math.min(14, state.vx * 0.012));
+
+          capsule.style.transform =
+            'translate3d(' + state.x.toFixed(1) + 'px, ' + state.y.toFixed(1) + 'px, 0) ' +
+            'rotate(' + tilt.toFixed(2) + 'deg) ' +
+            'scale(' + sx.toFixed(3) + ', ' + sy.toFixed(3) + ')';
+          glint.style.transform =
+            'translate3d(' + (-state.vx * 0.004).toFixed(1) + 'px, ' + (-state.vy * 0.004).toFixed(1) + 'px, 0)';
+        }
+
+        function startLoop() {
+          if (state.rafId !== null) return;
+          state.lastFrameTime = performance.now();
+          state.rafId = requestAnimationFrame(tick);
+        }
+
+        function tick(now) {
+          const dt = Math.min((now - state.lastFrameTime) / 1000, 0.032);
+          state.lastFrameTime = now;
+
+          // Recover impact squash smoothly
+          state.squashX += (1 - state.squashX) * Math.min(1, dt * 16);
+          state.squashY += (1 - state.squashY) * Math.min(1, dt * 16);
+
+          const bounds = getBounds();
+          let settled = false;
+
+          if (!state.dragging) {
+            if (prefersReducedMotion()) {
+              state.x = state.targetX;
+              state.y = state.gravity ? bounds.halfH : state.targetY;
+              state.vx = 0;
+              state.vy = 0;
+              settled = true;
+            } else if (state.gravity) {
+              // Real 2D gravity + wall & floor bounce
+              state.vy += 1550 * dt;
+              state.vx *= Math.pow(0.992, dt * 60);
+              state.x += state.vx * dt;
+              state.y += state.vy * dt;
+
+              if (state.x < -bounds.halfW) {
+                state.x = -bounds.halfW;
+                if (Math.abs(state.vx) > 90) { state.bounces++; flashWall('left'); state.squashX = 0.84; state.squashY = 1.16; }
+                state.vx = Math.abs(state.vx) * 0.72;
+              } else if (state.x > bounds.halfW) {
+                state.x = bounds.halfW;
+                if (Math.abs(state.vx) > 90) { state.bounces++; flashWall('right'); state.squashX = 0.84; state.squashY = 1.16; }
+                state.vx = -Math.abs(state.vx) * 0.72;
+              }
+
+              if (state.y < -bounds.halfH) {
+                state.y = -bounds.halfH;
+                if (Math.abs(state.vy) > 90) { state.bounces++; flashWall('top'); state.squashX = 1.16; state.squashY = 0.84; }
+                state.vy = Math.abs(state.vy) * 0.68;
+              } else if (state.y > bounds.halfH) {
+                state.y = bounds.halfH;
+                if (Math.abs(state.vy) > 110) {
+                  state.bounces++;
+                  flashWall('bottom');
+                  state.squashX = 1.18;
+                  state.squashY = 0.82;
+                  state.vy = -Math.abs(state.vy) * 0.64;
+                } else {
+                  state.vy = 0;
+                  state.vx *= Math.pow(0.86, dt * 60);
+                }
+              }
+
+              updateMeter();
+              if (Math.abs(state.y - bounds.halfH) < 0.6 && Math.abs(state.vx) < 8 && Math.abs(state.vy) < 8 && Math.abs(state.squashX - 1) < 0.01) {
+                state.y = bounds.halfH;
+                state.vx = 0;
+                state.vy = 0;
+                settled = true;
+              }
+            } else if (state.gliding) {
+              // Inertia glide with wall collisions before magnetic capture
+              const drag = Math.pow(0.955, dt * 60);
+              state.vx *= drag;
+              state.vy *= drag;
+              state.x += state.vx * dt;
+              state.y += state.vy * dt;
+
+              let collided = false;
+              if (state.x < -bounds.halfW) {
+                state.x = -bounds.halfW;
+                state.vx = Math.abs(state.vx) * 0.74;
+                flashWall('left');
+                state.squashX = 0.80;
+                state.squashY = 1.20;
+                collided = true;
+              } else if (state.x > bounds.halfW) {
+                state.x = bounds.halfW;
+                state.vx = -Math.abs(state.vx) * 0.74;
+                flashWall('right');
+                state.squashX = 0.80;
+                state.squashY = 1.20;
+                collided = true;
+              }
+
+              if (state.y < -bounds.halfH) {
+                state.y = -bounds.halfH;
+                state.vy = Math.abs(state.vy) * 0.74;
+                flashWall('top');
+                state.squashX = 1.18;
+                state.squashY = 0.82;
+                collided = true;
+              } else if (state.y > bounds.halfH) {
+                state.y = bounds.halfH;
+                state.vy = -Math.abs(state.vy) * 0.74;
+                flashWall('bottom');
+                state.squashX = 1.18;
+                state.squashY = 0.82;
+                collided = true;
+              }
+
+              if (collided) {
+                state.bounces += 1;
+                updateMeter();
+                statusEl.textContent = '撞边反弹！速度衰减后自动磁吸归位';
+              }
+
+              const speed = Math.hypot(state.vx, state.vy);
+              if (speed < 210) {
+                state.gliding = false;
+                const nearest = findNearestAnchor(state.x + state.vx * 0.08);
+                setAnchor(nearest, true);
+                triggerRipple(getAnchorX(nearest), 0);
+              }
+            } else {
+              // Magnetic spring snap to active anchor
+              const nx = stepSpring(state.x, state.vx, state.targetX, state.stiffness, state.damping, state.mass, dt);
+              const ny = stepSpring(state.y, state.vy, state.targetY, state.stiffness, state.damping, state.mass, dt);
+              state.x = nx[0]; state.vx = nx[1];
+              state.y = ny[0]; state.vy = ny[1];
+
+              if (
+                Math.abs(state.targetX - state.x) < 0.15 &&
+                Math.abs(state.targetY - state.y) < 0.15 &&
+                Math.abs(state.vx) < 2 &&
+                Math.abs(state.vy) < 2 &&
+                Math.abs(state.squashX - 1) < 0.008
+              ) {
+                state.x = state.targetX;
+                state.y = state.targetY;
+                state.vx = 0;
+                state.vy = 0;
+                state.squashX = 1;
+                state.squashY = 1;
+                settled = true;
+              }
+            }
+          }
+
           renderCapsule();
-          requestAnimationFrame(tick);
+
+          if (settled && !state.dragging) {
+            state.rafId = null;
+          } else {
+            state.rafId = requestAnimationFrame(tick);
+          }
         }
 
         capsule.addEventListener('pointerdown', function (e) {
-          dragging = true;
-          burstReady = true;
-          pointerId = e.pointerId;
-          capsule.setPointerCapture(pointerId);
-          startX = e.clientX;
-          startY = e.clientY;
-          originX = x;
-          originY = y;
-          vx = 0;
-          vy = 0;
-          statusEl.textContent = '拖拽拉伸中… 靠近左右档位可磁吸';
+          state.dragging = true;
+          state.gliding = false;
+          state.pointerId = e.pointerId;
+          capsule.setPointerCapture(state.pointerId);
+          state.lastClientX = e.clientX;
+          state.lastClientY = e.clientY;
+          state.lastMoveTime = performance.now();
+          state.vx = 0;
+          state.vy = 0;
+          statusEl.textContent = state.gravity ? '重力模式：往空中抛起试试！' : '拖拽中… 快速甩出可触发惯性撞边';
+          startLoop();
         });
 
         capsule.addEventListener('pointermove', function (e) {
-          if (!dragging || e.pointerId !== pointerId) return;
-          const rawX = originX + (e.clientX - startX);
-          const rawY = originY + (e.clientY - startY);
-          const maxX = Math.max(76, stage.clientWidth * 0.36);
-          const maxY = 48;
-          // Soft rubber-band clamp
-          const nx = Math.max(-maxX, Math.min(maxX, rawX));
-          const ny = Math.max(-maxY, Math.min(maxY, rawY));
-          vx = nx - x;
-          vy = ny - y;
-          x = nx;
-          y = ny;
+          if (!state.dragging || e.pointerId !== state.pointerId) return;
+          const now = performance.now();
+          const dt = Math.max((now - state.lastMoveTime) / 1000, 0.004);
+          const dx = e.clientX - state.lastClientX;
+          const dy = e.clientY - state.lastClientY;
+          const bounds = getBounds();
 
-          // Live preview nearest anchor
-          let nearest = 1;
-          let minD = Infinity;
-          for (let i = 0; i < 3; i++) {
-            const d = Math.abs(x - getAnchorX(i));
-            if (d < minD) {
-              minD = d;
-              nearest = i;
-            }
+          state.x = Math.max(-bounds.halfW, Math.min(bounds.halfW, state.x + dx));
+          state.y = Math.max(-bounds.halfH, Math.min(bounds.halfH, state.y + dy));
+
+          // Exponentially smoothed velocity (px/s)
+          const instVx = Math.max(-1800, Math.min(1800, dx / dt));
+          const instVy = Math.max(-1800, Math.min(1800, dy / dt));
+          state.vx = state.vx * 0.45 + instVx * 0.55;
+          state.vy = state.vy * 0.45 + instVy * 0.55;
+
+          state.lastClientX = e.clientX;
+          state.lastClientY = e.clientY;
+          state.lastMoveTime = now;
+
+          if (!state.gravity) {
+            const nearest = findNearestAnchor(state.x);
+            anchorEls.forEach(function (el, idx) {
+              el.classList.toggle('is-active', idx === nearest);
+            });
+            textEl.textContent = labels[nearest];
           }
-          anchorEls.forEach(function (el, idx) {
-            el.classList.toggle('is-active', idx === nearest);
-          });
-          textEl.textContent = labels[nearest];
         });
 
         function finishDrag(e) {
-          if (!dragging || (pointerId !== null && e.pointerId !== pointerId)) return;
-          dragging = false;
-          try { capsule.releasePointerCapture(pointerId); } catch (err) {}
-          pointerId = null;
-          playCount += 1;
+          if (!state.dragging || (state.pointerId !== null && e.pointerId !== state.pointerId)) return;
+          state.dragging = false;
+          try { capsule.releasePointerCapture(state.pointerId); } catch (err) {}
+          state.pointerId = null;
 
-          // Snap to nearest anchor with velocity projection
-          const projectedX = x + vx * 5;
-          let nearest = 1;
-          let minD = Infinity;
-          for (let i = 0; i < 3; i++) {
-            const d = Math.abs(projectedX - getAnchorX(i));
-            if (d < minD) {
-              minD = d;
-              nearest = i;
+          // Decay stale velocity if user paused before releasing
+          if (performance.now() - state.lastMoveTime > 90) {
+            state.vx *= 0.2;
+            state.vy *= 0.2;
+          }
+
+          if (!state.gravity) {
+            const speed = Math.hypot(state.vx, state.vy);
+            if (speed > 260 && !prefersReducedMotion()) {
+              state.gliding = true;
+              statusEl.textContent = '惯性滑行中…';
+            } else {
+              const nearest = findNearestAnchor(state.x + state.vx * 0.08);
+              setAnchor(nearest, true);
+              triggerRipple(getAnchorX(nearest), 0);
             }
           }
-          setAnchor(nearest, true);
-          triggerRipple(getAnchorX(nearest), 0);
+          startLoop();
         }
 
         capsule.addEventListener('pointerup', finishDrag);
@@ -2582,27 +3067,303 @@
         capsule.addEventListener('keydown', function (e) {
           if (e.key === 'ArrowLeft') {
             e.preventDefault();
-            playCount += 1;
-            setAnchor(activeIndex - 1, true);
+            state.gravity = false;
+            stage.classList.remove('is-gravity');
+            setAnchor(state.activeIndex - 1, true);
+            startLoop();
           } else if (e.key === 'ArrowRight') {
             e.preventDefault();
-            playCount += 1;
-            setAnchor(activeIndex + 1, true);
+            state.gravity = false;
+            stage.classList.remove('is-gravity');
+            setAnchor(state.activeIndex + 1, true);
+            startLoop();
           }
         });
 
         window.addEventListener('resize', function () {
-          targetX = getAnchorX(activeIndex);
+          state.targetX = getAnchorX(state.activeIndex);
+          if (!state.dragging && !state.gliding && !state.gravity) {
+            state.x = state.targetX;
+            renderCapsule();
+          }
         });
 
         setAnchor(1, false);
-        x = targetX;
-        requestAnimationFrame(tick);
+        state.x = state.targetX;
+        renderCapsule();
+
+        return {
+          setPreset: function (key) {
+            const p = SPRING_PRESETS[key];
+            if (!p) return;
+            state.presetKey = key;
+            state.stiffness = p.stiffness;
+            state.damping = p.damping;
+            state.mass = p.mass;
+            updateMeter();
+            if (!state.gravity) {
+              state.vx += 260;
+              startLoop();
+            }
+          },
+          setCustom: function (stiffness, damping) {
+            state.presetKey = 'custom';
+            state.stiffness = stiffness;
+            state.damping = damping;
+            updateMeter();
+          },
+          setGravity: function (enabled) {
+            state.gravity = Boolean(enabled);
+            state.gliding = false;
+            stage.classList.toggle('is-gravity', state.gravity);
+            if (state.gravity) {
+              state.vx += (Math.random() - 0.5) * 320;
+              state.vy = -260;
+              statusEl.textContent = '重力模式已开启：可自由抛甩撞击四壁';
+            } else {
+              setAnchor(findNearestAnchor(state.x), true);
+            }
+            updateMeter();
+            startLoop();
+          },
+          impulse: function () {
+            state.vx = (Math.random() > 0.5 ? 1 : -1) * (620 + Math.random() * 340);
+            state.vy = state.gravity ? -(540 + Math.random() * 240) : (Math.random() - 0.5) * 520;
+            if (!state.gravity) state.gliding = true;
+            startLoop();
+          },
+          reset: function () {
+            state.gravity = false;
+            state.gliding = false;
+            state.bounces = 0;
+            stage.classList.remove('is-gravity');
+            const p = SPRING_PRESETS.bouncy;
+            state.presetKey = 'bouncy';
+            state.stiffness = p.stiffness;
+            state.damping = p.damping;
+            state.mass = p.mass;
+            setAnchor(1, false);
+            statusEl.textContent = '拖住胶囊用力一甩，试试惯性撞边与磁吸';
+            startLoop();
+          }
+        };
       })();
 
-      /* 8. Content Hub Renderer (Home Aggregate / Moments / Essays / Garden) */
+      /* 8. Easter Egg #2 (Semi-hidden): MagicCube 18-Module Clickable Matrix */
+      (function initMagicCubeMatrix() {
+        const showcase = document.getElementById('mcShowcase');
+        const grid = document.getElementById('mcGrid');
+        const countEl = document.getElementById('mcLitCount');
+        const metaEl = document.getElementById('mcMeta');
+        const footEl = document.getElementById('mcFootText');
+        const resetBtn = document.getElementById('mcReset');
+        if (!grid) return;
+
+        const lit = new Array(18).fill(false);
+        let painting = false;
+        let paintValue = true;
+        let celebrated = false;
+
+        const frag = document.createDocumentFragment();
+        const cells = [];
+        for (let i = 0; i < 18; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mc-cell';
+          btn.style.setProperty('--i', String(i));
+          btn.textContent = String(i + 1).padStart(2, '0');
+          btn.setAttribute('aria-pressed', 'false');
+          btn.setAttribute('aria-label', '模块 ' + String(i + 1).padStart(2, '0'));
+          btn.dataset.idx = String(i);
+          cells.push(btn);
+          frag.appendChild(btn);
+        }
+        grid.appendChild(frag);
+
+        function syncMatrix() {
+          let total = 0;
+          for (let i = 0; i < 18; i++) {
+            const on = lit[i];
+            if (on) total++;
+            cells[i].classList.toggle('is-lit', on);
+            cells[i].setAttribute('aria-pressed', String(on));
+          }
+          countEl.textContent = String(total);
+          resetBtn.classList.toggle('is-visible', total > 0);
+
+          if (total === 18) {
+            showcase.classList.add('is-complete');
+            metaEl.textContent = 'ALL ACTIVE';
+            footEl.innerHTML = '<span class="mc-complete-badge">18/18 全模块就绪 · 魔方共振已触发</span>';
+            if (!celebrated) {
+              celebrated = true;
+              showToast('MagicCube 18/18 全模块点亮！');
+            }
+          } else {
+            celebrated = false;
+            showcase.classList.remove('is-complete');
+            metaEl.textContent = total === 0 ? '点亮试玩' : '剩余 ' + (18 - total);
+            footEl.textContent = total === 0
+              ? '点按或划过模块开关，全亮有小惊喜'
+              : '继续点亮其余 ' + (18 - total) + ' 个模块解锁全亮特效';
+          }
+        }
+
+        grid.addEventListener('pointerdown', function (e) {
+          const cell = e.target.closest('.mc-cell');
+          if (!cell) return;
+          const idx = Number(cell.dataset.idx);
+          painting = true;
+          paintValue = !lit[idx];
+          lit[idx] = paintValue;
+          syncMatrix();
+        });
+
+        grid.addEventListener('pointerover', function (e) {
+          if (!painting) return;
+          const cell = e.target.closest('.mc-cell');
+          if (!cell) return;
+          const idx = Number(cell.dataset.idx);
+          if (lit[idx] !== paintValue) {
+            lit[idx] = paintValue;
+            syncMatrix();
+          }
+        });
+
+        window.addEventListener('pointerup', function () { painting = false; });
+        window.addEventListener('pointercancel', function () { painting = false; });
+
+        grid.addEventListener('keydown', function (e) {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          const cell = e.target.closest('.mc-cell');
+          if (!cell) return;
+          e.preventDefault();
+          const idx = Number(cell.dataset.idx);
+          lit[idx] = !lit[idx];
+          syncMatrix();
+        });
+
+        resetBtn.addEventListener('click', function () {
+          lit.fill(false);
+          syncMatrix();
+        });
+      })();
+
+      /* 9. Easter Egg #3 (Hidden): Physics Tuner & Gravity Mode Panel */
+      (function initHiddenTuner() {
+        const brandPill = document.getElementById('brandPill');
+        const panel = document.getElementById('tunerPanel');
+        const closeBtn = document.getElementById('tunerClose');
+        const presetsWrap = document.getElementById('tunerPresets');
+        const presetNameEl = document.getElementById('tunerPresetName');
+        const stiffInput = document.getElementById('tunerStiffness');
+        const dampInput = document.getElementById('tunerDamping');
+        const valStiff = document.getElementById('valStiffness');
+        const valDamp = document.getElementById('valDamping');
+        const gravitySwitch = document.getElementById('gravitySwitch');
+        const impulseBtn = document.getElementById('tunerImpulse');
+        const resetBtn = document.getElementById('tunerReset');
+
+        let tapCount = 0;
+        let tapTimer = null;
+
+        function setPanelOpen(open) {
+          panel.classList.toggle('is-open', open);
+          panel.setAttribute('aria-hidden', String(!open));
+          if (open) showToast('已解锁隐藏物理调参面板');
+        }
+
+        // Trigger 1: 5 rapid clicks on top-left muxiaole.top pill
+        brandPill.addEventListener('click', function (e) {
+          tapCount += 1;
+          clearTimeout(tapTimer);
+          tapTimer = setTimeout(function () { tapCount = 0; }, 1400);
+          if (tapCount >= 3 && tapCount < 5) {
+            e.preventDefault();
+            showToast('再点 ' + (5 - tapCount) + ' 次解锁物理调参…');
+          } else if (tapCount >= 5) {
+            e.preventDefault();
+            tapCount = 0;
+            setPanelOpen(!panel.classList.contains('is-open'));
+          }
+        });
+
+        // Trigger 2: Shift + G shortcut
+        document.addEventListener('keydown', function (e) {
+          if (e.shiftKey && (e.key === 'G' || e.key === 'g')) {
+            if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+            e.preventDefault();
+            setPanelOpen(!panel.classList.contains('is-open'));
+          } else if (e.key === 'Escape' && panel.classList.contains('is-open')) {
+            setPanelOpen(false);
+          }
+        });
+
+        closeBtn.addEventListener('click', function () { setPanelOpen(false); });
+
+        function syncPresetButtons(activeKey) {
+          presetsWrap.querySelectorAll('.spring-pill').forEach(function (btn) {
+            btn.classList.toggle('is-active', btn.dataset.preset === activeKey);
+          });
+        }
+
+        presetsWrap.addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-preset]');
+          if (!btn) return;
+          const key = btn.dataset.preset;
+          const p = SPRING_PRESETS[key];
+          if (!p) return;
+          syncPresetButtons(key);
+          presetNameEl.textContent = p.name;
+          stiffInput.value = String(p.stiffness);
+          dampInput.value = String(p.damping);
+          valStiff.textContent = String(p.stiffness);
+          valDamp.textContent = String(p.damping);
+          capsulePhysics.setPreset(key);
+        });
+
+        function onRangeChange() {
+          const k = Number(stiffInput.value);
+          const d = Number(dampInput.value);
+          valStiff.textContent = String(k);
+          valDamp.textContent = String(d);
+          presetNameEl.textContent = '自定义';
+          syncPresetButtons('');
+          capsulePhysics.setCustom(k, d);
+        }
+
+        stiffInput.addEventListener('input', onRangeChange);
+        dampInput.addEventListener('input', onRangeChange);
+
+        gravitySwitch.addEventListener('click', function () {
+          const next = gravitySwitch.getAttribute('aria-checked') !== 'true';
+          gravitySwitch.setAttribute('aria-checked', String(next));
+          capsulePhysics.setGravity(next);
+          if (next) showToast('胶囊重力模式已开启');
+        });
+
+        impulseBtn.addEventListener('click', function () {
+          capsulePhysics.impulse();
+        });
+
+        resetBtn.addEventListener('click', function () {
+          const p = SPRING_PRESETS.bouncy;
+          syncPresetButtons('bouncy');
+          presetNameEl.textContent = p.name;
+          stiffInput.value = String(p.stiffness);
+          dampInput.value = String(p.damping);
+          valStiff.textContent = String(p.stiffness);
+          valDamp.textContent = String(p.damping);
+          gravitySwitch.setAttribute('aria-checked', 'false');
+          capsulePhysics.reset();
+          showToast('物理参数已恢复默认');
+        });
+      })();
+
+      /* 10. Content Hub + Josh-style Embedded Interactive Spring Playground */
       const contentMount = document.getElementById('contentMount');
       const contentTabs = document.getElementById('contentTabs');
+      const segIndicator = document.getElementById('segIndicator');
       const modal = document.getElementById('readerModal');
       const modalBadges = document.getElementById('modalBadges');
       const modalTitle = document.getElementById('modalTitle');
@@ -2612,6 +3373,110 @@
       function escapeHtml(str) {
         return String(str).replace(/[&<>"']/g, function (s) {
           return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s];
+        });
+      }
+
+      function moveSegIndicator(btn) {
+        if (!btn || !segIndicator) return;
+        segIndicator.style.width = btn.offsetWidth + 'px';
+        segIndicator.style.transform = 'translateX(' + (btn.offsetLeft - 4) + 'px)';
+      }
+
+      function renderSpringWidgetMarkup() {
+        return (
+          '<div class="spring-embed" data-spring-widget>' +
+            '<div class="spring-embed-head">' +
+              '<div class="spring-embed-pills">' +
+                '<button class="spring-pill is-active" type="button" data-sw-preset="snappy">轻快</button>' +
+                '<button class="spring-pill" type="button" data-sw-preset="smooth">顺滑</button>' +
+                '<button class="spring-pill" type="button" data-sw-preset="bouncy">弹润</button>' +
+              '</div>' +
+              '<span class="spring-embed-readout" data-sw-readout>k=420 · d=32</span>' +
+            '</div>' +
+            '<div class="spring-track" data-sw-track role="button" tabindex="0" aria-label="点击轨道测试当前弹簧档位">' +
+              '<span class="spring-track-label">点一下轨道，对比三档弹簧落点</span>' +
+              '<div class="spring-bead" data-sw-bead></div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function bindSpringWidgets() {
+        contentMount.querySelectorAll('[data-spring-widget]').forEach(function (widget) {
+          const track = widget.querySelector('[data-sw-track]');
+          const bead = widget.querySelector('[data-sw-bead]');
+          const readout = widget.querySelector('[data-sw-readout]');
+          const pills = Array.from(widget.querySelectorAll('[data-sw-preset]'));
+
+          let presetKey = 'snappy';
+          let toggled = false;
+          let pos = 0;
+          let vel = 0;
+          let target = 0;
+          let raf = null;
+          let lastT = 0;
+
+          function run() {
+            if (raf !== null) return;
+            lastT = performance.now();
+            raf = requestAnimationFrame(step);
+          }
+
+          function step(now) {
+            const dt = Math.min((now - lastT) / 1000, 0.032);
+            lastT = now;
+            const p = SPRING_PRESETS[presetKey];
+            if (prefersReducedMotion()) {
+              pos = target;
+              vel = 0;
+            } else {
+              const next = stepSpring(pos, vel, target, p.stiffness, p.damping, p.mass, dt);
+              pos = next[0];
+              vel = next[1];
+            }
+            bead.style.transform = 'translate3d(' + pos.toFixed(1) + 'px, 0, 0)';
+            if (Math.abs(target - pos) < 0.15 && Math.abs(vel) < 1.5) {
+              pos = target;
+              vel = 0;
+              bead.style.transform = 'translate3d(' + pos.toFixed(1) + 'px, 0, 0)';
+              raf = null;
+            } else {
+              raf = requestAnimationFrame(step);
+            }
+          }
+
+          function fire() {
+            const maxTravel = Math.max(0, track.clientWidth - 36);
+            toggled = !toggled;
+            target = toggled ? maxTravel : 0;
+            run();
+          }
+
+          widget.addEventListener('click', function (e) { e.stopPropagation(); });
+
+          pills.forEach(function (pill) {
+            pill.addEventListener('click', function (e) {
+              e.stopPropagation();
+              presetKey = pill.dataset.swPreset;
+              const p = SPRING_PRESETS[presetKey];
+              pills.forEach(function (x) { x.classList.toggle('is-active', x === pill); });
+              readout.textContent = 'k=' + p.stiffness + ' · d=' + p.damping;
+              fire();
+            });
+          });
+
+          track.addEventListener('click', function (e) {
+            e.stopPropagation();
+            fire();
+          });
+
+          track.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              e.stopPropagation();
+              fire();
+            }
+          });
         });
       }
 
@@ -2650,11 +3515,12 @@
             '</div>' +
             '<h3 class="content-title">' + escapeHtml(item.title) + '</h3>' +
             '<p class="content-excerpt">' + escapeHtml(item.excerpt) + '</p>' +
+            (item.hasSpringWidget ? renderSpringWidgetMarkup() : '') +
             '<div class="content-tags">' +
               '<div class="content-tag-group">' +
                 item.tags.map(function (t) { return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('') +
               '</div>' +
-              '<span class="content-read-hint">展开示例 →</span>' +
+              '<span class="content-read-hint">展开阅读 →</span>' +
             '</div>' +
           '</article>'
         );
@@ -2663,8 +3529,8 @@
       function renderContent(tab) {
         if (tab === 'home') {
           const featuredItems = []
-            .concat(CONTENT_DATA.essays.filter(function (i) { return i.featured; }).map(function (i) { return { kind: 'essay', item: i }; }))
-            .concat(CONTENT_DATA.garden.filter(function (i) { return i.featured; }).map(function (i) { return { kind: 'garden', item: i }; }));
+            .concat(CONTENT_DATA.garden.filter(function (i) { return i.featured; }).map(function (i) { return { kind: 'garden', item: i }; }))
+            .concat(CONTENT_DATA.essays.filter(function (i) { return i.featured; }).map(function (i) { return { kind: 'essay', item: i }; }));
 
           contentMount.innerHTML =
             '<div class="content-aggregate">' +
@@ -2673,26 +3539,18 @@
                 '<div class="moment-stack">' + CONTENT_DATA.moments.map(renderMomentCard).join('') + '</div>' +
               '</div>' +
               '<div>' +
-                '<div class="content-col-head"><span>精选随笔 &amp; 数字花园</span><span class="sample-badge">示例精选</span></div>' +
+                '<div class="content-col-head"><span>精选数字花园 &amp; 随笔</span><span class="sample-badge">含交互组件</span></div>' +
                 '<div class="featured-stack">' + featuredItems.map(function (x) { return renderArticleCard(x.item, x.kind); }).join('') + '</div>' +
               '</div>' +
             '</div>';
         } else if (tab === 'moments') {
-          contentMount.innerHTML =
-            '<div class="content-list-grid">' +
-              CONTENT_DATA.moments.map(renderMomentCard).join('') +
-            '</div>';
+          contentMount.innerHTML = '<div class="content-list-grid">' + CONTENT_DATA.moments.map(renderMomentCard).join('') + '</div>';
         } else if (tab === 'essays') {
-          contentMount.innerHTML =
-            '<div class="content-list-grid">' +
-              CONTENT_DATA.essays.map(function (i) { return renderArticleCard(i, 'essay'); }).join('') +
-            '</div>';
+          contentMount.innerHTML = '<div class="content-list-grid">' + CONTENT_DATA.essays.map(function (i) { return renderArticleCard(i, 'essay'); }).join('') + '</div>';
         } else if (tab === 'garden') {
-          contentMount.innerHTML =
-            '<div class="content-list-grid">' +
-              CONTENT_DATA.garden.map(function (i) { return renderArticleCard(i, 'garden'); }).join('') +
-            '</div>';
+          contentMount.innerHTML = '<div class="content-list-grid">' + CONTENT_DATA.garden.map(function (i) { return renderArticleCard(i, 'garden'); }).join('') + '</div>';
         }
+        bindSpringWidgets();
       }
 
       contentTabs.addEventListener('click', function (e) {
@@ -2703,6 +3561,7 @@
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-selected', String(active));
         });
+        moveSegIndicator(btn);
         renderContent(btn.dataset.tab);
       });
 
@@ -2729,6 +3588,7 @@
       }
 
       contentMount.addEventListener('click', function (e) {
+        if (e.target.closest('[data-spring-widget]')) return;
         const card = e.target.closest('[data-article-id]');
         if (!card) return;
         openArticle(card.dataset.articleKind, card.dataset.articleId);
@@ -2736,6 +3596,7 @@
 
       contentMount.addEventListener('keydown', function (e) {
         if (e.key !== 'Enter' && e.key !== ' ') return;
+        if (e.target.closest('[data-spring-widget]')) return;
         const card = e.target.closest('[data-article-id]');
         if (!card) return;
         e.preventDefault();
@@ -2743,16 +3604,15 @@
       });
 
       modalClose.addEventListener('click', closeModal);
-      modal.addEventListener('click', function (e) {
-        if (e.target === modal) closeModal();
-      });
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
       });
 
       renderContent('home');
+      moveSegIndicator(contentTabs.querySelector('.seg-btn.is-active'));
 
-      /* 9. Floating Liquid Dock Indicator & Scroll Spy */
+      /* 11. Floating Liquid Dock Indicator & Scroll Spy */
       const dock = document.getElementById('liquidDock');
       const dockIndicator = document.getElementById('dockIndicator');
       const dockLinks = Array.from(dock.querySelectorAll('.dock-link'));
@@ -2797,15 +3657,15 @@
 
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', function () {
-        const active = dock.querySelector('.dock-link.is-active');
-        moveDockIndicator(active);
+        moveDockIndicator(dock.querySelector('.dock-link.is-active'));
+        moveSegIndicator(contentTabs.querySelector('.seg-btn.is-active'));
       });
       setActiveNav('top');
       onScroll();
 
-      /* 10. Scroll Reveal */
+      /* 12. Scroll Reveal */
       const revealEls = Array.from(document.querySelectorAll('.reveal'));
-      if ('IntersectionObserver' in window && !prefersReducedMotion) {
+      if ('IntersectionObserver' in window && !prefersReducedMotion()) {
         const io = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
@@ -2813,7 +3673,7 @@
               io.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
         revealEls.forEach(function (el) { io.observe(el); });
       } else {
         revealEls.forEach(function (el) { el.classList.add('is-visible'); });
